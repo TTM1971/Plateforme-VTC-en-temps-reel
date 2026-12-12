@@ -1,0 +1,245 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /tmp/.ivy2/cache
+The jars for the packages stored in: /tmp/.ivy2/jars
+org.apache.spark#spark-sql-kafka-0-10_2.13 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-30c2fb0e-dcfb-405d-a499-79668a799fa6;1.0
+	confs: [default]
+	found org.apache.spark#spark-sql-kafka-0-10_2.13;4.2.1 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.2.1 in central
+	found org.apache.kafka#kafka-clients;3.9.2 in central
+	found at.yawk.lz4#lz4-java;1.11.0 in central
+	found org.xerial.snappy#snappy-java;1.1.10.8 in central
+	found org.slf4j#slf4j-api;2.0.17 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.5.0 in central
+	found org.apache.hadoop#hadoop-client-api;3.5.0 in central
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 in central
+	found org.apache.commons#commons-pool2;2.13.1 in central
+:: resolution report :: resolve 1278ms :: artifacts dl 40ms
+	:: modules in use:
+	at.yawk.lz4#lz4-java;1.11.0 from central in [default]
+	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+	org.apache.commons#commons-pool2;2.13.1 from central in [default]
+	org.apache.hadoop#hadoop-client-api;3.5.0 from central in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.5.0 from central in [default]
+	org.apache.kafka#kafka-clients;3.9.2 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.13;4.2.1 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.2.1 from central in [default]
+	org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 from central in [default]
+	org.slf4j#slf4j-api;2.0.17 from central in [default]
+	org.xerial.snappy#snappy-java;1.1.10.8 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   11  |   0   |   0   |   0   ||   11  |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-30c2fb0e-dcfb-405d-a499-79668a799fa6
+	confs: [default]
+	0 artifacts copied, 11 already retrieved (0kB/26ms)
+23:16:18 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+23:16:24 WARN Utils: Service 'SparkUI' could not bind on port 4040. Attempting port 4041.
+23:16:24 WARN Utils: Service 'SparkUI' could not bind on port 4041. Attempting port 4042.
+{
+  "date_du_controle": "2026-12-08T23:16:38",
+  "parametres": {
+    "depuis": "2026-04-25",
+    "nom": "principal",
+    "sortie": "controle_video.json",
+    "jusqua": "2026-04-26",
+    "essai": "vidéo : rejeu du 25 avril à x240, arrêt et relance de 03"
+  },
+  "version_du_code": "623036588576",
+  "kafka": {
+    "messages": 3388796,
+    "messages_par_partition": {
+      "0": 344396,
+      "1": 1137017,
+      "2": 394716,
+      "3": 615985,
+      "4": 494371,
+      "5": 402311
+    }
+  },
+  "hdfs": {
+    "zone_brute": 3388796,
+    "zone_nettoyee": 3327132,
+    "zone_nettoyee_course_id_distincts": 2022606,
+    "taux_rejet_nettoyage_pct": 1.82
+  },
+  "mongodb": {
+    "latence_c5": 124,
+    "progression_demo_1dec": 1227,
+    "indicateur_mandat_wm5b": 4549,
+    "indicateur_mandat_lat1000": 4554,
+    "progression_essai_video": 4,
+    "indicateur_mandat_c1": 4554,
+    "indicateurs_15min": 96,
+    "indicateurs_15min_demo_1dec": 96,
+    "indicateurs_15min_wm60b": 96,
+    "indicateurs_15min_wm2b": 96,
+    "indicateur_mandat_wm20b": 4550,
+    "indicateurs_15min_wm20": 96,
+    "indicateurs_15min_c2": 96,
+    "latence_lat240": 73,
+    "latence_c3": 130,
+    "latence": 46,
+    "latence_wm5": 147,
+    "progression_wm2b": 56,
+    "indicateur_mandat": 4589,
+    "latence_wm60b": 149,
+    "progression_c5": 46,
+    "indicateur_mandat_wm10": 4554,
+    "progression_wm2": 54,
+    "indicateur_mandat_wm5": 4554,
+    "indicateurs_15min_wm10b": 96,
+    "latence_c1": 125,
+    "latence_wm2b": 149,
+    "progression_c3": 48,
+    "progression_wm20": 56,
+    "progression_c2": 30,
+    "indicateurs_15min_c5": 83,
+    "indicateur_mandat_avant_video": 436,
+    "erreur_modele": 96,
+    "latence_c2": 74,
+    "progression_wm5b": 56,
+    "latence_wm10": 145,
+    "latence_lat1000": 19,
+    "latence_wm5b": 149,
+    "progression_wm5": 54,
+    "indicateurs_15min_c4": 96,
+    "progression_wm10": 54,
+    "indicateur_mandat_wm60b": 4554,
+    "indicateur_mandat_c2": 4554,
+    "progression_c1": 46,
+    "indicateurs_15min_lat240": 96,
+    "indicateurs_15min_wm5b": 96,
+    "indicateur_mandat_lat240": 4554,
+    "indicateurs_15min_lat1000": 96,
+    "indicateurs_15min_wm20b": 96,
+    "progression_c4": 46,
+    "progression_wm20b": 56,
+    "indicateurs_15min_c3": 96,
+    "indicateur_mandat_c5": 3824,
+    "progression_wm10b": 56,
+    "latence_wm20b": 149,
+    "indicateur_mandat_c3": 4554,
+    "indicateurs_15min_wm10": 96,
+    "latence_wm20": 145,
+    "indicateur_mandat_wm10b": 4549,
+    "progression_lat240": 30,
+    "indicateur_mandat_wm20": 4554,
+    "latence_demo_1dec": 70,
+    "erreur_modele_demo_1dec": 96,
+    "indicateurs_15min_wm5": 96,
+    "latence_c4": 122,
+    "latence_wm10b": 149,
+    "progression_wm60b": 56,
+    "latence_avant_video": 5,
+    "indicateur_mandat_wm2": 4554,
+    "latence_wm2": 145,
+    "indicateurs_15min_c1": 96,
+    "progression": 133,
+    "indicateurs_15min_avant_video": 9,
+    "progression_avant_video": 21,
+    "indicateur_mandat_wm2b": 4547,
+    "progression_lat1000": 12,
+    "indicateur_mandat_demo_1dec": 4589,
+    "indicateurs_15min_wm2": 96,
+    "progression_preparation_8dec": 4,
+    "erreur_modele_avant_video": 8,
+    "indicateur_mandat_c4": 4554
+  },
+  "coherence_depuis_2026-04-25": {
+    "somme_nb_courses_mongodb": 71916,
+    "courses_zone_nettoyee": 71916,
+    "ecart": 0
+  },
+  "coherence_mandat_depuis_2026-04-25": {
+    "somme_nb_departs_mongodb": 71916,
+    "courses_zone_nettoyee": 71916,
+    "ecart": 0,
+    "documents": 4589,
+    "fenetres_en_tension": 40,
+    "micro_lots_distincts": 45
+  },
+  "cle_par_cle_indicateurs_15min": {
+    "cles_lots": 96,
+    "documents_mongodb": 96,
+    "cles_absentes_de_mongodb": 0,
+    "documents_en_trop_dans_mongodb": 0,
+    "cles_communes": 96,
+    "divergences_nb_courses": 0,
+    "divergences_revenu_total": 0,
+    "exemples_de_divergences": []
+  },
+  "cle_par_cle_indicateur_mandat": {
+    "cles_lots": 4589,
+    "documents_mongodb": 4589,
+    "cles_absentes_de_mongodb": 0,
+    "documents_en_trop_dans_mongodb": 0,
+    "cles_communes": 4589,
+    "divergences_nb_departs": 0,
+    "divergences_ratio_normale_zones_1_a_47": 0,
+    "divergences_en_tension": 0,
+    "exemples_de_divergences": []
+  },
+  "latence_ms": {
+    "micro_lots": 46,
+    "mediane_des_medianes": 3957.0,
+    "mediane_des_p95": 6309.0,
+    "p95_par_lot_min_max": [
+      4258.0,
+      133047.0
+    ],
+    "perimetre": "publication Kafka -> traitement Spark (requête latence)"
+  },
+  "rejetees_par_watermark": [
+    {
+      "collection": "progression",
+      "requete": "latence",
+      "watermark": "20 minutes",
+      "rejetees": 0,
+      "lots_suivis": 32,
+      "memoire_etat_max_octets": 0,
+      "lignes_en_etat_max": 0,
+      "lignes_par_seconde_max": 7994.334277620397,
+      "lignes_par_seconde_moy": 676.5
+    },
+    {
+      "collection": "progression",
+      "requete": "erreur_modele",
+      "watermark": "20 minutes",
+      "rejetees": 0,
+      "lots_suivis": 32,
+      "memoire_etat_max_octets": 13784,
+      "lignes_en_etat_max": 29,
+      "lignes_par_seconde_max": 2476.7554479418886,
+      "lignes_par_seconde_moy": 204.3
+    },
+    {
+      "collection": "progression",
+      "requete": "indicateur_mandat",
+      "watermark": "20 minutes",
+      "rejetees": 0,
+      "lots_suivis": 32,
+      "memoire_etat_max_octets": 513176,
+      "lignes_en_etat_max": 1465,
+      "lignes_par_seconde_max": 2371.680742600624,
+      "lignes_par_seconde_moy": 205.3
+    },
+    {
+      "collection": "progression",
+      "requete": "indicateurs",
+      "watermark": "20 minutes",
+      "rejetees": 0,
+      "lots_suivis": 37,
+      "memoire_etat_max_octets": 12496,
+      "lignes_en_etat_max": 29,
+      "lignes_par_seconde_max": 2223.6718127129084,
+      "lignes_par_seconde_moy": 225.1
+    }
+  ]
+}
+Contrôle écrit dans resultats/controle_video.json

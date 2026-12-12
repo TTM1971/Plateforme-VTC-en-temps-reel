@@ -1,0 +1,38 @@
+{
+  "objet": "évaluation complémentaire hors sélection (le choix de 05 n'est pas modifié)",
+  "date_execution": "2026-12-08T20:32:08",
+  "configuration": "sans_distance",
+  "modele": "gbt",
+  "variables": [
+    "heure",
+    "jour_semaine",
+    "passagers_c",
+    "zone_depart",
+    "zone_arrivee"
+  ],
+  "hyperparametres": {
+    "maxIter": 40,
+    "maxDepth": 6,
+    "stepSize": 0.1,
+    "subsamplingRate": 0.8
+  },
+  "graine": 6303,
+  "periode_entrainement": "2026-04-01 au 2026-04-16",
+  "periode_test": "2026-04-17 au 2026-04-23",
+  "tailles": {
+    "entrainement_final": 1061799,
+    "test": 481218
+  },
+  "test": {
+    "mae": 7.1041,
+    "rmse": 10.4617,
+    "r2": 0.5636
+  },
+  "duree_entrainement_s": 105.6,
+  "importance": {
+    "heure": 0.113,
+    "jour_semaine": 0.016,
+    "passagers_c": 0.0,
+    "zones (one-hot)": 0.871
+  }
+}

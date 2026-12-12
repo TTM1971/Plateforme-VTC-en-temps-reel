@@ -1,0 +1,487 @@
+{
+  "zone_brute_messages": 1570915,
+  "qualite": {
+    "messages": 1570915,
+    "anomalies": {
+      "message_illisible": 0,
+      "heure_manquante": 0,
+      "fin_hors_avril_2026": 0,
+      "duree_negative": 3222,
+      "duree_nulle": 0,
+      "duree_sup_180_min": 1675,
+      "duree_sup_24_h": 282,
+      "distance_nulle": 15857,
+      "distance_negative": 0,
+      "distance_sup_100_km": 606,
+      "vitesse_inf_1_kmh": 19066,
+      "vitesse_sup_120_kmh": 606,
+      "tarif_negatif": 4701,
+      "total_negatif": 4788,
+      "pourboire_negatif": 0,
+      "total_incoherent": 4788,
+      "passagers_manquant": 15603,
+      "passagers_zero": 3170,
+      "depart_zone_inconnue_48": 9406,
+      "depart_hors_region_49": 9355,
+      "arrivee_zone_inconnue_48": 4767,
+      "arrivee_hors_region_49": 4663,
+      "zone_invalide": 0,
+      "vendeur_invalide": 0,
+      "paiement_invalide": 0,
+      "messages_retardes_injectes": 0,
+      "course_id_en_double": 0
+    },
+    "anomalies_pct": {
+      "message_illisible": 0.0,
+      "heure_manquante": 0.0,
+      "fin_hors_avril_2026": 0.0,
+      "duree_negative": 0.205,
+      "duree_nulle": 0.0,
+      "duree_sup_180_min": 0.107,
+      "duree_sup_24_h": 0.018,
+      "distance_nulle": 1.009,
+      "distance_negative": 0.0,
+      "distance_sup_100_km": 0.039,
+      "vitesse_inf_1_kmh": 1.214,
+      "vitesse_sup_120_kmh": 0.039,
+      "tarif_negatif": 0.299,
+      "total_negatif": 0.305,
+      "pourboire_negatif": 0.0,
+      "total_incoherent": 0.305,
+      "passagers_manquant": 0.993,
+      "passagers_zero": 0.202,
+      "depart_zone_inconnue_48": 0.599,
+      "depart_hors_region_49": 0.596,
+      "arrivee_zone_inconnue_48": 0.303,
+      "arrivee_hors_region_49": 0.297,
+      "zone_invalide": 0.0,
+      "vendeur_invalide": 0.0,
+      "paiement_invalide": 0.0,
+      "messages_retardes_injectes": 0.0,
+      "course_id_en_double": 0.0
+    },
+    "retenues_par_les_regles": 1543017,
+    "rejetees_par_les_regles": 27898,
+    "taux_rejet_pct": 1.78,
+    "quantiles_duree_min": {
+      "p01": 1.77,
+      "p50": 13.05,
+      "p99": 78.68,
+      "p999": 1740.0
+    }
+  },
+  "zone_nettoyee": {
+    "courses": 1543017,
+    "course_id_distincts": 1543017,
+    "doublons": 0,
+    "premiere_fin": "2026-04-01 00:02:08",
+    "derniere_fin": "2026-04-23 23:59:55"
+  },
+  "requete1_top10_zones": [
+    {
+      "secteur": "Ottawa-Centre",
+      "zone": "Centre-ville",
+      "nb_courses": 162049,
+      "revenu_total": 3292977.0,
+      "pourboire_moy": 2.39
+    },
+    {
+      "secteur": "Ottawa-Centre",
+      "zone": "Gare d'Ottawa",
+      "nb_courses": 122604,
+      "revenu_total": 2578482.0,
+      "pourboire_moy": 2.47
+    },
+    {
+      "secteur": "Ottawa-Centre",
+      "zone": "Marché By",
+      "nb_courses": 103262,
+      "revenu_total": 1971945.0,
+      "pourboire_moy": 2.24
+    },
+    {
+      "secteur": "Ottawa-Centre",
+      "zone": "Université d'Ottawa",
+      "nb_courses": 85839,
+      "revenu_total": 1752912.0,
+      "pourboire_moy": 2.4
+    },
+    {
+      "secteur": "Ottawa-Ouest",
+      "zone": "Barrhaven",
+      "nb_courses": 25430,
+      "revenu_total": 1510405.0,
+      "pourboire_moy": 7.19
+    },
+    {
+      "secteur": "Gatineau",
+      "zone": "Templeton",
+      "nb_courses": 36940,
+      "revenu_total": 1466725.0,
+      "pourboire_moy": 4.76
+    },
+    {
+      "secteur": "Hull",
+      "zone": "Jardins Lavigne",
+      "nb_courses": 43113,
+      "revenu_total": 1289757.0,
+      "pourboire_moy": 3.59
+    },
+    {
+      "secteur": "Hull",
+      "zone": "Vieux-Hull",
+      "nb_courses": 60689,
+      "revenu_total": 1236771.0,
+      "pourboire_moy": 2.39
+    },
+    {
+      "secteur": "Ottawa-Centre",
+      "zone": "Glebe",
+      "nb_courses": 63953,
+      "revenu_total": 1229065.0,
+      "pourboire_moy": 2.26
+    },
+    {
+      "secteur": "Ottawa-Est",
+      "zone": "Vanier",
+      "nb_courses": 26019,
+      "revenu_total": 1228074.0,
+      "pourboire_moy": 5.71
+    }
+  ],
+  "requete2_normale_top15": [
+    {
+      "secteur": "Ottawa-Centre",
+      "zone": "Centre-ville",
+      "type_jour": "semaine",
+      "heure": 17,
+      "nb_jours": 17,
+      "mediane_heure": 490,
+      "moyenne_heure": 512.35,
+      "ecart_type_heure": 68.89,
+      "coef_variation": 0.13
+    },
+    {
+      "secteur": "Ottawa-Centre",
+      "zone": "Centre-ville",
+      "type_jour": "semaine",
+      "heure": 8,
+      "nb_jours": 17,
+      "mediane_heure": 472,
+      "moyenne_heure": 475.18,
+      "ecart_type_heure": 49.22,
+      "coef_variation": 0.1
+    },
+    {
+      "secteur": "Ottawa-Centre",
+      "zone": "Centre-ville",
+      "type_jour": "samedi",
+      "heure": 22,
+      "nb_jours": 3,
+      "mediane_heure": 455,
+      "moyenne_heure": 439.0,
+      "ecart_type_heure": 40.45,
+      "coef_variation": 0.09
+    },
+    {
+      "secteur": "Ottawa-Centre",
+      "zone": "Centre-ville",
+      "type_jour": "semaine",
+      "heure": 7,
+      "nb_jours": 17,
+      "mediane_heure": 432,
+      "moyenne_heure": 437.94,
+      "ecart_type_heure": 48.06,
+      "coef_variation": 0.11
+    },
+    {
+      "secteur": "Ottawa-Centre",
+      "zone": "Centre-ville",
+      "type_jour": "semaine",
+      "heure": 16,
+      "nb_jours": 17,
+      "mediane_heure": 425,
+      "moyenne_heure": 431.18,
+      "ecart_type_heure": 48.34,
+      "coef_variation": 0.11
+    },
+    {
+      "secteur": "Ottawa-Centre",
+      "zone": "Centre-ville",
+      "type_jour": "samedi",
+      "heure": 21,
+      "nb_jours": 3,
+      "mediane_heure": 424,
+      "moyenne_heure": 429.0,
+      "ecart_type_heure": 12.29,
+      "coef_variation": 0.03
+    },
+    {
+      "secteur": "Ottawa-Centre",
+      "zone": "Centre-ville",
+      "type_jour": "semaine",
+      "heure": 18,
+      "nb_jours": 17,
+      "mediane_heure": 424,
+      "moyenne_heure": 448.65,
+      "ecart_type_heure": 54.74,
+      "coef_variation": 0.12
+    },
+    {
+      "secteur": "Ottawa-Centre",
+      "zone": "Centre-ville",
+      "type_jour": "samedi",
+      "heure": 20,
+      "nb_jours": 3,
+      "mediane_heure": 423,
+      "moyenne_heure": 412.33,
+      "ecart_type_heure": 22.03,
+      "coef_variation": 0.05
+    },
+    {
+      "secteur": "Ottawa-Centre",
+      "zone": "Centre-ville",
+      "type_jour": "semaine",
+      "heure": 19,
+      "nb_jours": 17,
+      "mediane_heure": 397,
+      "moyenne_heure": 405.76,
+      "ecart_type_heure": 46.83,
+      "coef_variation": 0.12
+    },
+    {
+      "secteur": "Ottawa-Centre",
+      "zone": "Centre-ville",
+      "type_jour": "samedi",
+      "heure": 16,
+      "nb_jours": 3,
+      "mediane_heure": 389,
+      "moyenne_heure": 384.67,
+      "ecart_type_heure": 28.75,
+      "coef_variation": 0.07
+    },
+    {
+      "secteur": "Ottawa-Centre",
+      "zone": "Centre-ville",
+      "type_jour": "samedi",
+      "heure": 18,
+      "nb_jours": 3,
+      "mediane_heure": 388,
+      "moyenne_heure": 373.0,
+      "ecart_type_heure": 26.85,
+      "coef_variation": 0.07
+    },
+    {
+      "secteur": "Ottawa-Centre",
+      "zone": "Centre-ville",
+      "type_jour": "samedi",
+      "heure": 23,
+      "nb_jours": 3,
+      "mediane_heure": 386,
+      "moyenne_heure": 393.0,
+      "ecart_type_heure": 33.06,
+      "coef_variation": 0.08
+    },
+    {
+      "secteur": "Ottawa-Centre",
+      "zone": "Centre-ville",
+      "type_jour": "samedi",
+      "heure": 17,
+      "nb_jours": 3,
+      "mediane_heure": 383,
+      "moyenne_heure": 378.33,
+      "ecart_type_heure": 27.3,
+      "coef_variation": 0.07
+    },
+    {
+      "secteur": "Ottawa-Centre",
+      "zone": "Centre-ville",
+      "type_jour": "semaine",
+      "heure": 9,
+      "nb_jours": 17,
+      "mediane_heure": 383,
+      "moyenne_heure": 392.24,
+      "ecart_type_heure": 48.09,
+      "coef_variation": 0.12
+    },
+    {
+      "secteur": "Ottawa-Centre",
+      "zone": "Centre-ville",
+      "type_jour": "samedi",
+      "heure": 12,
+      "nb_jours": 3,
+      "mediane_heure": 380,
+      "moyenne_heure": 382.0,
+      "ecart_type_heure": 30.05,
+      "coef_variation": 0.08
+    }
+  ],
+  "requete2_normale_resume": [
+    {
+      "type_jour": "dimanche",
+      "cellules": 1128,
+      "courses_heure_ville": 59532,
+      "cellules_sans_demande": 0
+    },
+    {
+      "type_jour": "samedi",
+      "cellules": 1128,
+      "courses_heure_ville": 66814,
+      "cellules_sans_demande": 0
+    },
+    {
+      "type_jour": "semaine",
+      "cellules": 1128,
+      "courses_heure_ville": 66187,
+      "cellules_sans_demande": 0
+    }
+  ],
+  "requete3_alertes_par_seuil": {
+    "fenetres_observees": 100698,
+    "seuils": [
+      {
+        "seuil": 1.5,
+        "min_departs": 10,
+        "fenetres_en_tension": 4927,
+        "pct_des_fenetres": 4.893,
+        "zones_touchees": 46
+      },
+      {
+        "seuil": 2.0,
+        "min_departs": 10,
+        "fenetres_en_tension": 709,
+        "pct_des_fenetres": 0.704,
+        "zones_touchees": 44
+      },
+      {
+        "seuil": 3.0,
+        "min_departs": 10,
+        "fenetres_en_tension": 46,
+        "pct_des_fenetres": 0.046,
+        "zones_touchees": 24
+      }
+    ]
+  },
+  "requete3_episodes_top15": [
+    {
+      "debut": "2026-04-10 22:45:00",
+      "secteur": "Ottawa-Ouest",
+      "zone": "Aréna de Kanata",
+      "nb_departs": 757,
+      "normale_15min": "2.750",
+      "ratio": "275.27"
+    },
+    {
+      "debut": "2026-04-10 23:00:00",
+      "secteur": "Ottawa-Ouest",
+      "zone": "Aréna de Kanata",
+      "nb_departs": 744,
+      "normale_15min": "2.750",
+      "ratio": "270.55"
+    },
+    {
+      "debut": "2026-04-10 23:15:00",
+      "secteur": "Ottawa-Ouest",
+      "zone": "Aréna de Kanata",
+      "nb_departs": 604,
+      "normale_15min": "2.750",
+      "ratio": "219.64"
+    },
+    {
+      "debut": "2026-04-10 22:30:00",
+      "secteur": "Ottawa-Ouest",
+      "zone": "Aréna de Kanata",
+      "nb_departs": 553,
+      "normale_15min": "2.750",
+      "ratio": "201.09"
+    },
+    {
+      "debut": "2026-04-10 23:30:00",
+      "secteur": "Ottawa-Ouest",
+      "zone": "Aréna de Kanata",
+      "nb_departs": 465,
+      "normale_15min": "2.750",
+      "ratio": "169.09"
+    },
+    {
+      "debut": "2026-04-10 22:15:00",
+      "secteur": "Ottawa-Ouest",
+      "zone": "Aréna de Kanata",
+      "nb_departs": 363,
+      "normale_15min": "2.750",
+      "ratio": "132.00"
+    },
+    {
+      "debut": "2026-04-10 23:45:00",
+      "secteur": "Ottawa-Ouest",
+      "zone": "Aréna de Kanata",
+      "nb_departs": 241,
+      "normale_15min": "2.750",
+      "ratio": "87.64"
+    },
+    {
+      "debut": "2026-04-10 22:00:00",
+      "secteur": "Ottawa-Ouest",
+      "zone": "Aréna de Kanata",
+      "nb_departs": 210,
+      "normale_15min": "2.750",
+      "ratio": "76.36"
+    },
+    {
+      "debut": "2026-04-11 00:00:00",
+      "secteur": "Ottawa-Ouest",
+      "zone": "Aréna de Kanata",
+      "nb_departs": 83,
+      "normale_15min": "3.500",
+      "ratio": "23.71"
+    },
+    {
+      "debut": "2026-04-10 21:45:00",
+      "secteur": "Ottawa-Ouest",
+      "zone": "Aréna de Kanata",
+      "nb_departs": 43,
+      "normale_15min": "3.500",
+      "ratio": "12.29"
+    },
+    {
+      "debut": "2026-04-11 00:15:00",
+      "secteur": "Ottawa-Ouest",
+      "zone": "Aréna de Kanata",
+      "nb_departs": 23,
+      "normale_15min": "3.500",
+      "ratio": "6.57"
+    },
+    {
+      "debut": "2026-04-02 23:45:00",
+      "secteur": "Buckingham-Masson",
+      "zone": "Masson-Angers",
+      "nb_departs": 10,
+      "normale_15min": "2.500",
+      "ratio": "4.00"
+    },
+    {
+      "debut": "2026-04-13 00:00:00",
+      "secteur": "Buckingham-Masson",
+      "zone": "Buckingham",
+      "nb_departs": 11,
+      "normale_15min": "2.750",
+      "ratio": "4.00"
+    },
+    {
+      "debut": "2026-04-22 06:45:00",
+      "secteur": "Aylmer",
+      "zone": "Vieil-Aylmer",
+      "nb_departs": 10,
+      "normale_15min": "2.500",
+      "ratio": "4.00"
+    },
+    {
+      "debut": "2026-04-10 11:30:00",
+      "secteur": "Aylmer",
+      "zone": "Vieil-Aylmer",
+      "nb_departs": 11,
+      "normale_15min": "3.000",
+      "ratio": "3.67"
+    }
+  ]
+}

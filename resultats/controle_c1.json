@@ -1,0 +1,69 @@
+{
+  "date_du_controle": "2026-12-01T09:28:28",
+  "kafka": {
+    "messages": 2128199,
+    "messages_par_partition": {
+      "0": 216737,
+      "1": 714377,
+      "2": 248356,
+      "3": 388102,
+      "4": 312452,
+      "5": 248175
+    }
+  },
+  "hdfs": {
+    "zone_brute": 2128199,
+    "zone_nettoyee": 2090151,
+    "zone_nettoyee_course_id_distincts": 2022606,
+    "taux_rejet_nettoyage_pct": 1.79
+  },
+  "mongodb": {
+    "indicateur_mandat_c1": 4554,
+    "indicateur_mandat": 31923,
+    "latence_c1": 125,
+    "progression": 6471,
+    "erreur_modele": 672,
+    "progression_c1": 46,
+    "latence": 1970,
+    "indicateurs_15min": 672,
+    "indicateurs_15min_c1": 96
+  },
+  "coherence_depuis_2026-04-30": {
+    "somme_nb_courses_mongodb": 67545,
+    "courses_zone_nettoyee": 67545,
+    "ecart": 0
+  },
+  "coherence_mandat_depuis_2026-04-30": {
+    "somme_nb_departs_mongodb": 67545,
+    "courses_zone_nettoyee": 67545,
+    "ecart": 0,
+    "documents": 4554,
+    "fenetres_en_tension": 21,
+    "micro_lots_distincts": 125
+  },
+  "latence_ms": {
+    "micro_lots": 125,
+    "mediane_des_medianes": 3210.0,
+    "mediane_des_p95": 5454.0
+  },
+  "rejetees_par_watermark": [
+    {
+      "collection": "progression_c1",
+      "requete": "indicateurs",
+      "watermark": "20 minutes",
+      "rejetees_approx": 0,
+      "lignes_en_etat_max": 3,
+      "lignes_par_seconde_max": 1039.0,
+      "lignes_par_seconde_moy": 321.0
+    },
+    {
+      "collection": "progression_c1",
+      "requete": "indicateur_mandat",
+      "watermark": "20 minutes",
+      "rejetees_approx": 0,
+      "lignes_en_etat_max": 147,
+      "lignes_par_seconde_max": 494.3,
+      "lignes_par_seconde_moy": 230.9
+    }
+  ]
+}

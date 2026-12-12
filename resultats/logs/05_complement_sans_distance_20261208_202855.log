@@ -1,0 +1,46 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /tmp/.ivy2/cache
+The jars for the packages stored in: /tmp/.ivy2/jars
+org.apache.spark#spark-sql-kafka-0-10_2.13 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-4c82ada9-64be-48c8-b95b-4a070c671213;1.0
+	confs: [default]
+	found org.apache.spark#spark-sql-kafka-0-10_2.13;4.2.1 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.2.1 in central
+	found org.apache.kafka#kafka-clients;3.9.2 in central
+	found at.yawk.lz4#lz4-java;1.11.0 in central
+	found org.xerial.snappy#snappy-java;1.1.10.8 in central
+	found org.slf4j#slf4j-api;2.0.17 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.5.0 in central
+	found org.apache.hadoop#hadoop-client-api;3.5.0 in central
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 in central
+	found org.apache.commons#commons-pool2;2.13.1 in central
+:: resolution report :: resolve 1361ms :: artifacts dl 59ms
+	:: modules in use:
+	at.yawk.lz4#lz4-java;1.11.0 from central in [default]
+	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+	org.apache.commons#commons-pool2;2.13.1 from central in [default]
+	org.apache.hadoop#hadoop-client-api;3.5.0 from central in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.5.0 from central in [default]
+	org.apache.kafka#kafka-clients;3.9.2 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.13;4.2.1 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.2.1 from central in [default]
+	org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 from central in [default]
+	org.slf4j#slf4j-api;2.0.17 from central in [default]
+	org.xerial.snappy#snappy-java;1.1.10.8 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   11  |   0   |   0   |   0   ||   11  |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-4c82ada9-64be-48c8-b95b-4a070c671213
+	confs: [default]
+	0 artifacts copied, 11 already retrieved (0kB/50ms)
+20:29:03 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+20:29:28 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+Tailles : {'entrainement_final': 1061799, 'test': 481218}
+netlib-blas: JNI_OnLoad: dlopen(libblas.so.3) failed: libblas.so.3: cannot open shared object file: No such file or directory
+Résultat : {'objet': "évaluation complémentaire hors sélection (le choix de 05 n'est pas modifié)", 'date_execution': '2026-12-08T20:32:08', 'configuration': 'sans_distance', 'modele': 'gbt', 'variables': ['heure', 'jour_semaine', 'passagers_c', 'zone_depart', 'zone_arrivee'], 'hyperparametres': {'maxIter': 40, 'maxDepth': 6, 'stepSize': 0.1, 'subsamplingRate': 0.8}, 'graine': 6303, 'periode_entrainement': '2026-04-01 au 2026-04-16', 'periode_test': '2026-04-17 au 2026-04-23', 'tailles': {'entrainement_final': 1061799, 'test': 481218}, 'test': {'mae': 7.1041, 'rmse': 10.4617, 'r2': 0.5636}, 'duree_entrainement_s': 105.6, 'importance': {'heure': 0.113, 'jour_semaine': 0.016, 'passagers_c': 0.0, 'zones (one-hot)': 0.871}}
+CODE_SORTIE=0

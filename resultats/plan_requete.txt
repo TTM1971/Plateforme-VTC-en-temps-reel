@@ -1,0 +1,220 @@
+== Physical Plan ==
+AdaptiveSparkPlan (36)
++- == Final Plan ==
+   ResultQueryStage (21)
+   +- TakeOrderedAndProject (20)
+      +- * HashAggregate (19)
+         +- AQEShuffleRead (18), coalesced
+            +- ShuffleQueryStage (17), Statistics(sizeInBytes=32.3 KiB, rowCount=392)
+               +- Exchange (16)
+                  +- * HashAggregate (15)
+                     +- * Project (14)
+                        +- * BroadcastHashJoin Inner BuildRight (13)
+                           :- * Filter (7)
+                           :  +- * HashAggregate (6)
+                           :     +- ShuffleQueryStage (5), Statistics(sizeInBytes=94.2 MiB, rowCount=1.54E+6)
+                           :        +- Exchange (4)
+                           :           +- * HashAggregate (3)
+                           :              +- * Project (2)
+                           :                 +- Scan json  (1)
+                           +- BroadcastQueryStage (12), Statistics(sizeInBytes=32.0 MiB, rowCount=49)
+                              +- BroadcastExchange (11)
+                                 +- * Project (10)
+                                    +- * Filter (9)
+                                       +- Scan csv  (8)
++- == Initial Plan ==
+   TakeOrderedAndProject (35)
+   +- HashAggregate (34)
+      +- Exchange (33)
+         +- HashAggregate (32)
+            +- Project (31)
+               +- BroadcastHashJoin Inner BuildRight (30)
+                  :- Filter (26)
+                  :  +- HashAggregate (25)
+                  :     +- Exchange (24)
+                  :        +- HashAggregate (23)
+                  :           +- Project (22)
+                  :              +- Scan json  (1)
+                  +- BroadcastExchange (29)
+                     +- Project (28)
+                        +- Filter (27)
+                           +- Scan csv  (8)
+
+
+(1) Scan json 
+Output [5]: [course_id#343L, zone_depart#349, pourboire#353, total#355, date#358]
+Batched: false
+Location: MetadataLogFileIndex [hdfs://namenode:9000/projet/nettoyee]
+ReadSchema: struct<course_id:bigint,zone_depart:int,pourboire:double,total:double>
+
+(2) Project [codegen id : 1]
+Output [4]: [course_id#343L, zone_depart#349, pourboire#353, total#355]
+Input [5]: [course_id#343L, zone_depart#349, pourboire#353, total#355, date#358]
+
+(3) HashAggregate [codegen id : 1]
+Input [4]: [course_id#343L, zone_depart#349, pourboire#353, total#355]
+Keys [1]: [course_id#343L]
+Functions [3]: [partial_first(zone_depart#349, false), partial_first(pourboire#353, false), partial_first(total#355, false)]
+Aggregate Attributes [6]: [first#591, valueSet#592, first#593, valueSet#594, first#595, valueSet#596]
+Results [7]: [course_id#343L, first#597, valueSet#598, first#599, valueSet#600, first#601, valueSet#602]
+
+(4) Exchange
+Input [7]: [course_id#343L, first#597, valueSet#598, first#599, valueSet#600, first#601, valueSet#602]
+Arguments: hashpartitioning(course_id#343L, 8), ENSURE_REQUIREMENTS, [plan_id=774]
+
+(5) ShuffleQueryStage
+Output [7]: [course_id#343L, first#597, valueSet#598, first#599, valueSet#600, first#601, valueSet#602]
+Arguments: 0
+
+(6) HashAggregate [codegen id : 3]
+Input [7]: [course_id#343L, first#597, valueSet#598, first#599, valueSet#600, first#601, valueSet#602]
+Keys [1]: [course_id#343L]
+Functions [3]: [first(zone_depart#349, false), first(pourboire#353, false), first(total#355, false)]
+Aggregate Attributes [3]: [first(zone_depart#349)()#565, first(pourboire#353)()#573, first(total#355)()#577]
+Results [3]: [first(zone_depart#349)()#565 AS zone_depart#566, first(pourboire#353)()#573 AS pourboire#574, first(total#355)()#577 AS total#578]
+
+(7) Filter [codegen id : 3]
+Input [3]: [zone_depart#566, pourboire#574, total#578]
+Condition : isnotnull(zone_depart#566)
+
+(8) Scan csv 
+Output [3]: [zone_id#435, secteur#436, zone#437]
+Batched: false
+Location: InMemoryFileIndex [file:/projet/data/zones.csv]
+ReadSchema: struct<zone_id:string,secteur:string,zone:string>
+
+(9) Filter [codegen id : 2]
+Input [3]: [zone_id#435, secteur#436, zone#437]
+Condition : isnotnull(cast(zone_id#435 as int))
+
+(10) Project [codegen id : 2]
+Output [3]: [cast(zone_id#435 as int) AS zone_id#440, secteur#436, zone#437]
+Input [3]: [zone_id#435, secteur#436, zone#437]
+
+(11) BroadcastExchange
+Input [3]: [zone_id#440, secteur#436, zone#437]
+Arguments: HashedRelationBroadcastMode(List(cast(input[0, int, true] as bigint)),false), [plan_id=790]
+
+(12) BroadcastQueryStage
+Output [3]: [zone_id#440, secteur#436, zone#437]
+Arguments: 1
+
+(13) BroadcastHashJoin [codegen id : 3]
+Left keys [1]: [zone_depart#566]
+Right keys [1]: [zone_id#440]
+Join type: Inner
+Join condition: None
+
+(14) Project [codegen id : 3]
+Output [4]: [pourboire#574, total#578, secteur#436, zone#437]
+Input [6]: [zone_depart#566, pourboire#574, total#578, zone_id#440, secteur#436, zone#437]
+
+(15) HashAggregate [codegen id : 3]
+Input [4]: [pourboire#574, total#578, secteur#436, zone#437]
+Keys [2]: [secteur#436, zone#437]
+Functions [3]: [partial_count(1), partial_sum(total#578), partial_avg(pourboire#574)]
+Aggregate Attributes [4]: [count#483L, sum#585, sum#586, count#587L]
+Results [6]: [secteur#436, zone#437, count#487L, sum#588, sum#589, count#590L]
+
+(16) Exchange
+Input [6]: [secteur#436, zone#437, count#487L, sum#588, sum#589, count#590L]
+Arguments: hashpartitioning(secteur#436, zone#437, 8), ENSURE_REQUIREMENTS, [plan_id=869]
+
+(17) ShuffleQueryStage
+Output [6]: [secteur#436, zone#437, count#487L, sum#588, sum#589, count#590L]
+Arguments: 2
+
+(18) AQEShuffleRead
+Input [6]: [secteur#436, zone#437, count#487L, sum#588, sum#589, count#590L]
+Arguments: coalesced
+
+(19) HashAggregate [codegen id : 4]
+Input [6]: [secteur#436, zone#437, count#487L, sum#588, sum#589, count#590L]
+Keys [2]: [secteur#436, zone#437]
+Functions [3]: [count(1), sum(total#578), avg(pourboire#574)]
+Aggregate Attributes [3]: [count(1)#445L, sum(total#578)#446, avg(pourboire#574)#447]
+Results [5]: [secteur#436, zone#437, count(1)#445L AS nb_courses#442L, round(sum(total#578)#446, 0) AS revenu_total#443, round(avg(pourboire#574)#447, 2) AS pourboire_moy#444]
+
+(20) TakeOrderedAndProject
+Input [5]: [secteur#436, zone#437, nb_courses#442L, revenu_total#443, pourboire_moy#444]
+Arguments: 10, [revenu_total#443 DESC NULLS LAST], [secteur#436, zone#437, nb_courses#442L, revenu_total#443, pourboire_moy#444]
+
+(21) ResultQueryStage
+Output [5]: [secteur#436, zone#437, nb_courses#442L, revenu_total#443, pourboire_moy#444]
+Arguments: 3
+
+(22) Project
+Output [4]: [course_id#343L, zone_depart#349, pourboire#353, total#355]
+Input [5]: [course_id#343L, zone_depart#349, pourboire#353, total#355, date#358]
+
+(23) HashAggregate
+Input [4]: [course_id#343L, zone_depart#349, pourboire#353, total#355]
+Keys [1]: [course_id#343L]
+Functions [3]: [partial_first(zone_depart#349, false), partial_first(pourboire#353, false), partial_first(total#355, false)]
+Aggregate Attributes [6]: [first#591, valueSet#592, first#593, valueSet#594, first#595, valueSet#596]
+Results [7]: [course_id#343L, first#597, valueSet#598, first#599, valueSet#600, first#601, valueSet#602]
+
+(24) Exchange
+Input [7]: [course_id#343L, first#597, valueSet#598, first#599, valueSet#600, first#601, valueSet#602]
+Arguments: hashpartitioning(course_id#343L, 8), ENSURE_REQUIREMENTS, [plan_id=733]
+
+(25) HashAggregate
+Input [7]: [course_id#343L, first#597, valueSet#598, first#599, valueSet#600, first#601, valueSet#602]
+Keys [1]: [course_id#343L]
+Functions [3]: [first(zone_depart#349, false), first(pourboire#353, false), first(total#355, false)]
+Aggregate Attributes [3]: [first(zone_depart#349)()#565, first(pourboire#353)()#573, first(total#355)()#577]
+Results [3]: [first(zone_depart#349)()#565 AS zone_depart#566, first(pourboire#353)()#573 AS pourboire#574, first(total#355)()#577 AS total#578]
+
+(26) Filter
+Input [3]: [zone_depart#566, pourboire#574, total#578]
+Condition : isnotnull(zone_depart#566)
+
+(27) Filter
+Input [3]: [zone_id#435, secteur#436, zone#437]
+Condition : isnotnull(cast(zone_id#435 as int))
+
+(28) Project
+Output [3]: [cast(zone_id#435 as int) AS zone_id#440, secteur#436, zone#437]
+Input [3]: [zone_id#435, secteur#436, zone#437]
+
+(29) BroadcastExchange
+Input [3]: [zone_id#440, secteur#436, zone#437]
+Arguments: HashedRelationBroadcastMode(List(cast(input[0, int, true] as bigint)),false), [plan_id=737]
+
+(30) BroadcastHashJoin
+Left keys [1]: [zone_depart#566]
+Right keys [1]: [zone_id#440]
+Join type: Inner
+Join condition: None
+
+(31) Project
+Output [4]: [pourboire#574, total#578, secteur#436, zone#437]
+Input [6]: [zone_depart#566, pourboire#574, total#578, zone_id#440, secteur#436, zone#437]
+
+(32) HashAggregate
+Input [4]: [pourboire#574, total#578, secteur#436, zone#437]
+Keys [2]: [secteur#436, zone#437]
+Functions [3]: [partial_count(1), partial_sum(total#578), partial_avg(pourboire#574)]
+Aggregate Attributes [4]: [count#483L, sum#585, sum#586, count#587L]
+Results [6]: [secteur#436, zone#437, count#487L, sum#588, sum#589, count#590L]
+
+(33) Exchange
+Input [6]: [secteur#436, zone#437, count#487L, sum#588, sum#589, count#590L]
+Arguments: hashpartitioning(secteur#436, zone#437, 8), ENSURE_REQUIREMENTS, [plan_id=742]
+
+(34) HashAggregate
+Input [6]: [secteur#436, zone#437, count#487L, sum#588, sum#589, count#590L]
+Keys [2]: [secteur#436, zone#437]
+Functions [3]: [count(1), sum(total#578), avg(pourboire#574)]
+Aggregate Attributes [3]: [count(1)#445L, sum(total#578)#446, avg(pourboire#574)#447]
+Results [5]: [secteur#436, zone#437, count(1)#445L AS nb_courses#442L, round(sum(total#578)#446, 0) AS revenu_total#443, round(avg(pourboire#574)#447, 2) AS pourboire_moy#444]
+
+(35) TakeOrderedAndProject
+Input [5]: [secteur#436, zone#437, nb_courses#442L, revenu_total#443, pourboire_moy#444]
+Arguments: 10, [revenu_total#443 DESC NULLS LAST], [secteur#436, zone#437, nb_courses#442L, revenu_total#443, pourboire_moy#444]
+
+(36) AdaptiveSparkPlan
+Output [5]: [secteur#436, zone#437, nb_courses#442L, revenu_total#443, pourboire_moy#444]
+Arguments: isFinalPlan=true
+
+

@@ -1,0 +1,93 @@
+{
+  "date_du_controle": "2026-12-01T11:23:50",
+  "kafka": {
+    "messages": 2541251,
+    "messages_par_partition": {
+      "0": 258827,
+      "1": 854471,
+      "2": 296812,
+      "3": 463642,
+      "4": 372494,
+      "5": 295005
+    }
+  },
+  "hdfs": {
+    "zone_brute": 2541251,
+    "zone_nettoyee": 2495421,
+    "zone_nettoyee_course_id_distincts": 2022606,
+    "taux_rejet_nettoyage_pct": 1.8
+  },
+  "mongodb": {
+    "latence_c5": 124,
+    "indicateur_mandat_c1": 4554,
+    "indicateur_mandat": 31923,
+    "indicateurs_15min_c2": 96,
+    "latence_c3": 130,
+    "latence_wm5": 147,
+    "progression_c5": 46,
+    "progression_wm2": 54,
+    "indicateur_mandat_wm5": 4554,
+    "latence_c1": 125,
+    "progression_c3": 48,
+    "progression_c2": 30,
+    "indicateurs_15min_c5": 83,
+    "latence_c2": 74,
+    "progression": 6471,
+    "progression_wm5": 54,
+    "indicateurs_15min_c4": 96,
+    "erreur_modele": 672,
+    "indicateur_mandat_c2": 4554,
+    "progression_c1": 46,
+    "progression_c4": 46,
+    "indicateurs_15min_c3": 96,
+    "indicateur_mandat_c5": 3824,
+    "indicateur_mandat_c3": 4554,
+    "latence": 1970,
+    "indicateurs_15min": 672,
+    "indicateurs_15min_wm5": 96,
+    "latence_c4": 122,
+    "indicateur_mandat_wm2": 4554,
+    "latence_wm2": 145,
+    "indicateurs_15min_c1": 96,
+    "indicateurs_15min_wm2": 96,
+    "indicateur_mandat_c4": 4554
+  },
+  "coherence_depuis_2026-04-30": {
+    "somme_nb_courses_mongodb": 67544,
+    "courses_zone_nettoyee": 67545,
+    "ecart": 1
+  },
+  "coherence_mandat_depuis_2026-04-30": {
+    "somme_nb_departs_mongodb": 67544,
+    "courses_zone_nettoyee": 67545,
+    "ecart": 1,
+    "documents": 4554,
+    "fenetres_en_tension": 21,
+    "micro_lots_distincts": 147
+  },
+  "latence_ms": {
+    "micro_lots": 147,
+    "mediane_des_medianes": 3211.0,
+    "mediane_des_p95": 5427.0
+  },
+  "rejetees_par_watermark": [
+    {
+      "collection": "progression_wm5",
+      "requete": "indicateurs",
+      "watermark": "5 minutes",
+      "rejetees_approx": 0,
+      "lignes_en_etat_max": 2,
+      "lignes_par_seconde_max": 839.1,
+      "lignes_par_seconde_moy": 347.2
+    },
+    {
+      "collection": "progression_wm5",
+      "requete": "indicateur_mandat",
+      "watermark": "5 minutes",
+      "rejetees_approx": 0,
+      "lignes_en_etat_max": 98,
+      "lignes_par_seconde_max": 666.4,
+      "lignes_par_seconde_moy": 275.9
+    }
+  ]
+}

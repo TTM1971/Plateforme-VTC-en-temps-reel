@@ -1,0 +1,225 @@
+== Physical Plan ==
+AdaptiveSparkPlan (37)
++- ObjectHashAggregate (36)
+   +- Exchange (35)
+      +- ObjectHashAggregate (34)
+         +- Project (33)
+            +- SortMergeJoin LeftOuter (32)
+               :- Sort (19)
+               :  +- Exchange (18)
+               :     +- BroadcastNestedLoopJoin Cross BuildRight (17)
+               :        :- BroadcastNestedLoopJoin Cross BuildLeft (13)
+               :        :  :- BroadcastExchange (3)
+               :        :  :  +- Generate (2)
+               :        :  :     +- Scan OneRowRelation (1)
+               :        :  +- HashAggregate (12)
+               :        :     +- Exchange (11)
+               :        :        +- HashAggregate (10)
+               :        :           +- HashAggregate (9)
+               :        :              +- Exchange (8)
+               :        :                 +- HashAggregate (7)
+               :        :                    +- Project (6)
+               :        :                       +- Filter (5)
+               :        :                          +- Scan json  (4)
+               :        +- BroadcastExchange (16)
+               :           +- Generate (15)
+               :              +- Scan OneRowRelation (14)
+               +- Sort (31)
+                  +- HashAggregate (30)
+                     +- Exchange (29)
+                        +- HashAggregate (28)
+                           +- Project (27)
+                              +- Filter (26)
+                                 +- HashAggregate (25)
+                                    +- Exchange (24)
+                                       +- HashAggregate (23)
+                                          +- Project (22)
+                                             +- Filter (21)
+                                                +- Scan json  (20)
+
+
+(1) Scan OneRowRelation
+Output: []
+
+(2) Generate
+Input: []
+Arguments: explode(org.apache.spark.sql.catalyst.expressions.UnsafeArrayData@ea10bd7a), false, [zone_id#2479]
+
+(3) BroadcastExchange
+Input [1]: [zone_id#2479]
+Arguments: IdentityBroadcastMode, [plan_id=3010]
+
+(4) Scan json 
+Output [3]: [course_id#2480L, fin#2483, date#2495]
+Batched: false
+Location: MetadataLogFileIndex [hdfs://namenode:9000/projet/nettoyee]
+PushedFilters: [IsNotNull(fin), LessThan(fin,2026-04-24 00:00:00.0)]
+ReadSchema: struct<course_id:bigint,fin:timestamp>
+
+(5) Filter
+Input [3]: [course_id#2480L, fin#2483, date#2495]
+Condition : (isnotnull(fin#2483) AND (fin#2483 < 2026-04-24 00:00:00))
+
+(6) Project
+Output [2]: [course_id#2480L, fin#2483]
+Input [3]: [course_id#2480L, fin#2483, date#2495]
+
+(7) HashAggregate
+Input [2]: [course_id#2480L, fin#2483]
+Keys [1]: [course_id#2480L]
+Functions [1]: [partial_first(fin#2483, false)]
+Aggregate Attributes [2]: [first#2590, valueSet#2591]
+Results [3]: [course_id#2480L, first#2592, valueSet#2593]
+
+(8) Exchange
+Input [3]: [course_id#2480L, first#2592, valueSet#2593]
+Arguments: hashpartitioning(course_id#2480L, 8), ENSURE_REQUIREMENTS, [plan_id=3003]
+
+(9) HashAggregate
+Input [3]: [course_id#2480L, first#2592, valueSet#2593]
+Keys [1]: [course_id#2480L]
+Functions [1]: [first(fin#2483, false)]
+Aggregate Attributes [1]: [first(fin#2483)()#2526]
+Results [1]: [cast(first(fin#2483)()#2526 as date) AS jour#2496]
+
+(10) HashAggregate
+Input [1]: [jour#2496]
+Keys [1]: [jour#2496]
+Functions: []
+Aggregate Attributes: []
+Results [1]: [jour#2496]
+
+(11) Exchange
+Input [1]: [jour#2496]
+Arguments: hashpartitioning(jour#2496, 8), ENSURE_REQUIREMENTS, [plan_id=3007]
+
+(12) HashAggregate
+Input [1]: [jour#2496]
+Keys [1]: [jour#2496]
+Functions: []
+Aggregate Attributes: []
+Results [1]: [jour#2496]
+
+(13) BroadcastNestedLoopJoin
+Join type: Cross
+Join condition: None
+
+(14) Scan OneRowRelation
+Output: []
+
+(15) Generate
+Input: []
+Arguments: explode(org.apache.spark.sql.catalyst.expressions.UnsafeArrayData@f0355ab3), false, [heure#2497]
+
+(16) BroadcastExchange
+Input [1]: [heure#2497]
+Arguments: IdentityBroadcastMode, [plan_id=3013]
+
+(17) BroadcastNestedLoopJoin
+Join type: Cross
+Join condition: None
+
+(18) Exchange
+Input [3]: [zone_id#2479, jour#2496, heure#2497]
+Arguments: hashpartitioning(zone_id#2479, jour#2496, heure#2497, 8), ENSURE_REQUIREMENTS, [plan_id=3025]
+
+(19) Sort
+Input [3]: [zone_id#2479, jour#2496, heure#2497]
+Arguments: [zone_id#2479 ASC NULLS FIRST, jour#2496 ASC NULLS FIRST, heure#2497 ASC NULLS FIRST], false, 0
+
+(20) Scan json 
+Output [4]: [course_id#2498L, fin#2501, zone_depart#2504, date#2513]
+Batched: false
+Location: MetadataLogFileIndex [hdfs://namenode:9000/projet/nettoyee]
+PushedFilters: [IsNotNull(fin), LessThan(fin,2026-04-24 00:00:00.0)]
+ReadSchema: struct<course_id:bigint,fin:timestamp,zone_depart:int>
+
+(21) Filter
+Input [4]: [course_id#2498L, fin#2501, zone_depart#2504, date#2513]
+Condition : (isnotnull(fin#2501) AND (fin#2501 < 2026-04-24 00:00:00))
+
+(22) Project
+Output [3]: [course_id#2498L, fin#2501, zone_depart#2504]
+Input [4]: [course_id#2498L, fin#2501, zone_depart#2504, date#2513]
+
+(23) HashAggregate
+Input [3]: [course_id#2498L, fin#2501, zone_depart#2504]
+Keys [1]: [course_id#2498L]
+Functions [2]: [partial_first(fin#2501, false), partial_first(zone_depart#2504, false)]
+Aggregate Attributes [4]: [first#2596, valueSet#2597, first#2598, valueSet#2599]
+Results [5]: [course_id#2498L, first#2600, valueSet#2601, first#2602, valueSet#2603]
+
+(24) Exchange
+Input [5]: [course_id#2498L, first#2600, valueSet#2601, first#2602, valueSet#2603]
+Arguments: hashpartitioning(course_id#2498L, 8), ENSURE_REQUIREMENTS, [plan_id=3015]
+
+(25) HashAggregate
+Input [5]: [course_id#2498L, first#2600, valueSet#2601, first#2602, valueSet#2603]
+Keys [1]: [course_id#2498L]
+Functions [2]: [first(fin#2501, false), first(zone_depart#2504, false)]
+Aggregate Attributes [2]: [first(fin#2501)()#2556, first(zone_depart#2504)()#2562]
+Results [2]: [first(fin#2501)()#2556 AS fin#2557, first(zone_depart#2504)()#2562 AS zone_depart#2563]
+
+(26) Filter
+Input [2]: [fin#2557, zone_depart#2563]
+Condition : ((isnotnull(zone_depart#2563) AND isnotnull(cast(fin#2557 as date))) AND isnotnull(hour(fin#2557, Some(America/Toronto))))
+
+(27) Project
+Output [3]: [zone_depart#2563, cast(fin#2557 as date) AS _groupingexpression#2514, hour(fin#2557, Some(America/Toronto)) AS _groupingexpression#2515]
+Input [2]: [fin#2557, zone_depart#2563]
+
+(28) HashAggregate
+Input [3]: [zone_depart#2563, _groupingexpression#2514, _groupingexpression#2515]
+Keys [3]: [zone_depart#2563, _groupingexpression#2514, _groupingexpression#2515]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#2594L]
+Results [4]: [zone_depart#2563, _groupingexpression#2514, _groupingexpression#2515, count#2595L]
+
+(29) Exchange
+Input [4]: [zone_depart#2563, _groupingexpression#2514, _groupingexpression#2515, count#2595L]
+Arguments: hashpartitioning(zone_depart#2563, _groupingexpression#2514, _groupingexpression#2515, 8), ENSURE_REQUIREMENTS, [plan_id=3021]
+
+(30) HashAggregate
+Input [4]: [zone_depart#2563, _groupingexpression#2514, _groupingexpression#2515, count#2595L]
+Keys [3]: [zone_depart#2563, _groupingexpression#2514, _groupingexpression#2515]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#2375L]
+Results [4]: [zone_depart#2563 AS zone_id#2516, _groupingexpression#2514 AS jour#2517, _groupingexpression#2515 AS heure#2518, count(1)#2375L AS n#2519L]
+
+(31) Sort
+Input [4]: [zone_id#2516, jour#2517, heure#2518, n#2519L]
+Arguments: [zone_id#2516 ASC NULLS FIRST, jour#2517 ASC NULLS FIRST, heure#2518 ASC NULLS FIRST], false, 0
+
+(32) SortMergeJoin
+Left keys [3]: [zone_id#2479, jour#2496, heure#2497]
+Right keys [3]: [zone_id#2516, jour#2517, heure#2518]
+Join type: LeftOuter
+Join condition: None
+
+(33) Project
+Output [4]: [zone_id#2479, heure#2497, CASE WHEN (dayofweek(jour#2496) = 1) THEN dimanche WHEN (dayofweek(jour#2496) = 7) THEN samedi ELSE semaine END AS type_jour#2382, coalesce(n#2519L, 0) AS n#2383L]
+Input [7]: [zone_id#2479, jour#2496, heure#2497, zone_id#2516, jour#2517, heure#2518, n#2519L]
+
+(34) ObjectHashAggregate
+Input [4]: [zone_id#2479, heure#2497, type_jour#2382, n#2383L]
+Keys [3]: [zone_id#2479, type_jour#2382, heure#2497]
+Functions [4]: [partial_count(1), partial_percentile_approx(n#2383L, 0.5, 10000, 0, 0), partial_avg(n#2383L), partial_stddev(cast(n#2383L as double))]
+Aggregate Attributes [7]: [count#2582L, buf#2583, sum#2584, count#2585L, n#2404, avg#2405, m2#2406]
+Results [10]: [zone_id#2479, type_jour#2382, heure#2497, count#2586L, buf#2587, sum#2588, count#2589L, n#2409, avg#2410, m2#2411]
+
+(35) Exchange
+Input [10]: [zone_id#2479, type_jour#2382, heure#2497, count#2586L, buf#2587, sum#2588, count#2589L, n#2409, avg#2410, m2#2411]
+Arguments: hashpartitioning(zone_id#2479, type_jour#2382, heure#2497, 8), ENSURE_REQUIREMENTS, [plan_id=3032]
+
+(36) ObjectHashAggregate
+Input [10]: [zone_id#2479, type_jour#2382, heure#2497, count#2586L, buf#2587, sum#2588, count#2589L, n#2409, avg#2410, m2#2411]
+Keys [3]: [zone_id#2479, type_jour#2382, heure#2497]
+Functions [4]: [count(1), percentile_approx(n#2383L, 0.5, 10000, 0, 0), avg(n#2383L), stddev(cast(n#2383L as double))]
+Aggregate Attributes [4]: [count(1)#2376L, percentile_approx(n#2383L, 0.5, 10000, 0, 0)#2384L, avg(n#2383L)#2385, stddev(cast(n#2383L as double))#2394]
+Results [8]: [zone_id#2479, type_jour#2382, heure#2497, count(1)#2376L AS nb_jours#2345L, round(percentile_approx(n#2383L, 0.5, 10000, 0, 0)#2384L, 2) AS mediane_heure#2346L, round(avg(n#2383L)#2385, 2) AS moyenne_heure#2347, round(stddev(cast(n#2383L as double))#2394, 2) AS ecart_type_heure#2348, round((cast(percentile_approx(n#2383L, 0.5, 10000, 0, 0)#2384L as decimal(20,0)) / 4.0), 3) AS normale_15min#2349]
+
+(37) AdaptiveSparkPlan
+Output [8]: [zone_id#2479, type_jour#2382, heure#2497, nb_jours#2345L, mediane_heure#2346L, moyenne_heure#2347, ecart_type_heure#2348, normale_15min#2349]
+Arguments: isFinalPlan=false
+
+

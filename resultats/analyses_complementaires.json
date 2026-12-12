@@ -1,0 +1,947 @@
+{
+  "date_execution": "2026-12-08T18:41:07",
+  "reconciliation_volumes": {
+    "lignes_fichier": 2060876,
+    "fin_illisible": 0,
+    "fin_avant_avril": 487,
+    "fin_apres_avril": 1032,
+    "fin_1er_au_23_avril": 1570915,
+    "fin_24_au_30_avril": 488442,
+    "publiables_avril": 2059357,
+    "zone_brute_historique_course_id_distincts": 1570915,
+    "zone_nettoyee_historique": 1543017,
+    "zone_nettoyee_24_au_30_avril": 479589
+  },
+  "nettoyage_sequentiel": {
+    "etapes": [
+      {
+        "etape": "zone brute (historique)",
+        "entrees": 1570915,
+        "rejets": null,
+        "restantes": 1570915
+      },
+      {
+        "etape": "R0",
+        "regle": "message lisible et heure de fin présente (fourni)",
+        "entrees": 1570915,
+        "rejets": 0,
+        "restantes": 1570915
+      },
+      {
+        "etape": "R1",
+        "regle": "heures de prise en charge et de dépose présentes",
+        "entrees": 1570915,
+        "rejets": 0,
+        "restantes": 1570915
+      },
+      {
+        "etape": "R2",
+        "regle": "dépose dans le mois étudié (avril 2026)",
+        "entrees": 1570915,
+        "rejets": 0,
+        "restantes": 1570915
+      },
+      {
+        "etape": "R3",
+        "regle": "durée > 0 et <= 180 min",
+        "entrees": 1570915,
+        "rejets": 4897,
+        "restantes": 1566018
+      },
+      {
+        "etape": "R4",
+        "regle": "distance > 0 et <= 100 km",
+        "entrees": 1566018,
+        "rejets": 16412,
+        "restantes": 1549606
+      },
+      {
+        "etape": "R5",
+        "regle": "vitesse moyenne entre 1 et 120 km/h",
+        "entrees": 1549606,
+        "rejets": 1885,
+        "restantes": 1547721
+      },
+      {
+        "etape": "R6",
+        "regle": "montants présents et non négatifs",
+        "entrees": 1547721,
+        "rejets": 4704,
+        "restantes": 1543017
+      },
+      {
+        "etape": "R7",
+        "regle": "zones 1 à 49, vendeur 1 ou 2, paiement 1 à 4",
+        "entrees": 1543017,
+        "rejets": 0,
+        "restantes": 1543017
+      }
+    ],
+    "controle_nettoyer": 1543017
+  },
+  "effet_du_nettoyage": {
+    "avant": {
+      "courses": 1570915,
+      "revenu_total": 46488268.0,
+      "zones_de_depart": 49,
+      "duree_min_quartiles": [
+        8.2,
+        13.03,
+        23.47
+      ],
+      "distance_km_quartiles": [
+        2.36,
+        3.9,
+        8.71
+      ]
+    },
+    "apres": {
+      "courses": 1543017,
+      "revenu_total": 45959328.0,
+      "zones_de_depart": 49,
+      "duree_min_quartiles": [
+        8.25,
+        13.05,
+        23.45
+      ],
+      "distance_km_quartiles": [
+        2.41,
+        3.95,
+        8.82
+      ]
+    },
+    "part_des_departs_par_secteur_pct": {
+      "Aylmer": {
+        "avant": 3.75,
+        "apres": 3.75
+      },
+      "Aéroport": {
+        "avant": 1.15,
+        "apres": 1.15
+      },
+      "Buckingham-Masson": {
+        "avant": 1.19,
+        "apres": 1.19
+      },
+      "Gatineau": {
+        "avant": 18.07,
+        "apres": 18.07
+      },
+      "Hors région": {
+        "avant": 0.6,
+        "apres": 0.6
+      },
+      "Hull": {
+        "avant": 17.56,
+        "apres": 17.57
+      },
+      "Inconnu": {
+        "avant": 0.6,
+        "apres": 0.6
+      },
+      "Ottawa-Centre": {
+        "avant": 42.62,
+        "apres": 42.61
+      },
+      "Ottawa-Est": {
+        "avant": 6.58,
+        "apres": 6.58
+      },
+      "Ottawa-Ouest": {
+        "avant": 7.9,
+        "apres": 7.89
+      }
+    }
+  },
+  "seuil_de_tension": {
+    "periode": "1er au 23 avril (historique)",
+    "fenetres_zone_observees": 103776,
+    "jours": 23,
+    "seuils_x_minimum": [
+      {
+        "seuil": 1.5,
+        "min_departs": 5,
+        "fenetres_en_tension": 8656,
+        "alertes_par_jour": 376.3,
+        "zones_touchees": 47
+      },
+      {
+        "seuil": 1.5,
+        "min_departs": 10,
+        "fenetres_en_tension": 4912,
+        "alertes_par_jour": 213.6,
+        "zones_touchees": 46
+      },
+      {
+        "seuil": 1.5,
+        "min_departs": 15,
+        "fenetres_en_tension": 2920,
+        "alertes_par_jour": 127.0,
+        "zones_touchees": 42
+      },
+      {
+        "seuil": 2.0,
+        "min_departs": 5,
+        "fenetres_en_tension": 2001,
+        "alertes_par_jour": 87.0,
+        "zones_touchees": 45
+      },
+      {
+        "seuil": 2.0,
+        "min_departs": 10,
+        "fenetres_en_tension": 709,
+        "alertes_par_jour": 30.8,
+        "zones_touchees": 44
+      },
+      {
+        "seuil": 2.0,
+        "min_departs": 15,
+        "fenetres_en_tension": 327,
+        "alertes_par_jour": 14.2,
+        "zones_touchees": 40
+      },
+      {
+        "seuil": 3.0,
+        "min_departs": 5,
+        "fenetres_en_tension": 204,
+        "alertes_par_jour": 8.9,
+        "zones_touchees": 35
+      },
+      {
+        "seuil": 3.0,
+        "min_departs": 10,
+        "fenetres_en_tension": 46,
+        "alertes_par_jour": 2.0,
+        "zones_touchees": 24
+      },
+      {
+        "seuil": 3.0,
+        "min_departs": 15,
+        "fenetres_en_tension": 16,
+        "alertes_par_jour": 0.7,
+        "zones_touchees": 6
+      }
+    ],
+    "episodes_seuil2_min10": {
+      "nombre": 679,
+      "repartition_par_duree_en_fenetres": {
+        "1": 661,
+        "2": 15,
+        "3": 2,
+        "12": 1
+      },
+      "plus_longs": [
+        {
+          "zone_id": 44,
+          "zone": "Aréna de Kanata",
+          "secteur": "Ottawa-Ouest",
+          "episode": 5,
+          "fenetres": 12,
+          "departs": 4097,
+          "ratio_max": 275.3,
+          "jour": "2026-04-10"
+        },
+        {
+          "zone_id": 19,
+          "zone": "Deschênes",
+          "secteur": "Aylmer",
+          "episode": 6,
+          "fenetres": 3,
+          "departs": 35,
+          "ratio_max": 2.4,
+          "jour": "2026-04-03"
+        },
+        {
+          "zone_id": 37,
+          "zone": "Orléans",
+          "secteur": "Ottawa-Est",
+          "episode": 17,
+          "fenetres": 3,
+          "departs": 38,
+          "ratio_max": 2.3,
+          "jour": "2026-04-21"
+        },
+        {
+          "zone_id": 22,
+          "zone": "Plateau du Parc",
+          "secteur": "Aylmer",
+          "episode": 1,
+          "fenetres": 2,
+          "departs": 21,
+          "ratio_max": 2.2,
+          "jour": "2026-04-02"
+        },
+        {
+          "zone_id": 11,
+          "zone": "Templeton",
+          "secteur": "Gatineau",
+          "episode": 7,
+          "fenetres": 2,
+          "departs": 29,
+          "ratio_max": 2.6,
+          "jour": "2026-04-22"
+        }
+      ]
+    },
+    "fenetres_par_secteur_seuil2_min10": {
+      "Aylmer": 142,
+      "Ottawa-Est": 137,
+      "Ottawa-Ouest": 128,
+      "Gatineau": 119,
+      "Hull": 78,
+      "Ottawa-Centre": 43,
+      "Buckingham-Masson": 36,
+      "Aéroport": 26
+    },
+    "zones_les_plus_alertees_seuil2_min10": {
+      "Deschênes": 39,
+      "Blackburn Hamlet": 31,
+      "Limbour": 29,
+      "Champlain": 28,
+      "Aréna de Kanata": 27,
+      "Lucerne": 27,
+      "Plateau du Parc": 26,
+      "Aéroport international d'Ottawa": 26
+    }
+  },
+  "normale_horaire_ou_quart_heure": {
+    "apprentissage": "1er au 16 avril",
+    "evaluation": "17 au 23 avril (zones 1 à 47, fenêtres vides comprises)",
+    "resultats": {
+      "mediane_horaire_div4": {
+        "fenetres": 31584,
+        "erreur_abs_moy": 3.414,
+        "biais_observe_moins_normale": 1.277,
+        "alertes_seuil2_min10": 478,
+        "jours_min_par_cellule": 2,
+        "cellules_de_reference": 3384,
+        "erreur_abs_moy_pointe_semaine": 4.766
+      },
+      "mediane_quart_heure": {
+        "fenetres": 31584,
+        "erreur_abs_moy": 3.513,
+        "biais_observe_moins_normale": 1.635,
+        "alertes_seuil2_min10": 919,
+        "jours_min_par_cellule": 2,
+        "cellules_de_reference": 13536,
+        "erreur_abs_moy_pointe_semaine": 4.625
+      }
+    }
+  },
+  "instantane_fenetre": {
+    "debut": "2026-04-25 22:45:00",
+    "zones": [
+      {
+        "zone_id": 1,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 51,
+        "normale_15min": 40.5,
+        "ratio": 1.26,
+        "en_tension": false,
+        "lat": 45.43,
+        "lon": -75.7033,
+        "secteur": "Hull",
+        "zone": "Vieux-Hull"
+      },
+      {
+        "zone_id": 2,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 11,
+        "normale_15min": 9.75,
+        "ratio": 1.13,
+        "en_tension": false,
+        "lat": 45.4386,
+        "lon": -75.7078,
+        "secteur": "Hull",
+        "zone": "Île de Hull"
+      },
+      {
+        "zone_id": 3,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 18,
+        "normale_15min": 21.25,
+        "ratio": 0.85,
+        "en_tension": false,
+        "lat": 45.4402,
+        "lon": -75.72,
+        "secteur": "Hull",
+        "zone": "Mont-Bleu"
+      },
+      {
+        "zone_id": 4,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 15,
+        "normale_15min": 10.75,
+        "ratio": 1.4,
+        "en_tension": false,
+        "lat": 45.4356,
+        "lon": -75.7279,
+        "secteur": "Hull",
+        "zone": "Manoir des Trembles"
+      },
+      {
+        "zone_id": 5,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 28,
+        "normale_15min": 28.0,
+        "ratio": 1.0,
+        "en_tension": false,
+        "lat": 45.43,
+        "lon": -75.7459,
+        "secteur": "Hull",
+        "zone": "Jardins Lavigne"
+      },
+      {
+        "zone_id": 6,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 21,
+        "normale_15min": 21.5,
+        "ratio": 0.98,
+        "en_tension": false,
+        "lat": 45.4197,
+        "lon": -75.7346,
+        "secteur": "Hull",
+        "zone": "Parc de la Montagne"
+      },
+      {
+        "zone_id": 7,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 14,
+        "normale_15min": 19.5,
+        "ratio": 0.72,
+        "en_tension": false,
+        "lat": 45.4222,
+        "lon": -75.72,
+        "secteur": "Hull",
+        "zone": "Wright"
+      },
+      {
+        "zone_id": 8,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 23,
+        "normale_15min": 22.0,
+        "ratio": 1.05,
+        "en_tension": false,
+        "lat": 45.4177,
+        "lon": -75.7025,
+        "secteur": "Hull",
+        "zone": "Promenades du Portage"
+      },
+      {
+        "zone_id": 9,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 31,
+        "normale_15min": 23.0,
+        "ratio": 1.35,
+        "en_tension": false,
+        "lat": 45.48,
+        "lon": -75.6339,
+        "secteur": "Gatineau",
+        "zone": "Le Plateau"
+      },
+      {
+        "zone_id": 10,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 18,
+        "normale_15min": 7.75,
+        "ratio": 2.32,
+        "en_tension": true,
+        "lat": 45.4908,
+        "lon": -75.6317,
+        "secteur": "Gatineau",
+        "zone": "Limbour"
+      },
+      {
+        "zone_id": 11,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 24,
+        "normale_15min": 24.75,
+        "ratio": 0.97,
+        "en_tension": false,
+        "lat": 45.5075,
+        "lon": -75.6431,
+        "secteur": "Gatineau",
+        "zone": "Templeton"
+      },
+      {
+        "zone_id": 12,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 18,
+        "normale_15min": 17.25,
+        "ratio": 1.04,
+        "en_tension": false,
+        "lat": 45.4892,
+        "lon": -75.6575,
+        "secteur": "Gatineau",
+        "zone": "Touraine"
+      },
+      {
+        "zone_id": 13,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 25,
+        "normale_15min": 21.5,
+        "ratio": 1.16,
+        "en_tension": false,
+        "lat": 45.4865,
+        "lon": -75.6755,
+        "secteur": "Gatineau",
+        "zone": "Pointe-Gatineau"
+      },
+      {
+        "zone_id": 14,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 14,
+        "normale_15min": 20.75,
+        "ratio": 0.67,
+        "en_tension": false,
+        "lat": 45.4749,
+        "lon": -75.6699,
+        "secteur": "Gatineau",
+        "zone": "Riviera"
+      },
+      {
+        "zone_id": 15,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 26,
+        "normale_15min": 25.0,
+        "ratio": 1.04,
+        "en_tension": false,
+        "lat": 45.4612,
+        "lon": -75.6654,
+        "secteur": "Gatineau",
+        "zone": "Galeries de Hull"
+      },
+      {
+        "zone_id": 16,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 20,
+        "normale_15min": 16.25,
+        "ratio": 1.23,
+        "en_tension": false,
+        "lat": 45.4698,
+        "lon": -75.6474,
+        "secteur": "Gatineau",
+        "zone": "Cégep Gabrielle-Roy"
+      },
+      {
+        "zone_id": 17,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 23,
+        "normale_15min": 22.0,
+        "ratio": 1.05,
+        "en_tension": false,
+        "lat": 45.4673,
+        "lon": -75.6285,
+        "secteur": "Gatineau",
+        "zone": "Baie-Sainte-Marie"
+      },
+      {
+        "zone_id": 18,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 6,
+        "normale_15min": 4.25,
+        "ratio": 1.41,
+        "en_tension": false,
+        "lat": 45.4,
+        "lon": -75.8154,
+        "secteur": "Aylmer",
+        "zone": "Vieil-Aylmer"
+      },
+      {
+        "zone_id": 19,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 3,
+        "normale_15min": 6.75,
+        "ratio": 0.44,
+        "en_tension": false,
+        "lat": 45.4102,
+        "lon": -75.8353,
+        "secteur": "Aylmer",
+        "zone": "Deschênes"
+      },
+      {
+        "zone_id": 20,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 6,
+        "normale_15min": 8.75,
+        "ratio": 0.69,
+        "en_tension": false,
+        "lat": 45.413,
+        "lon": -75.8655,
+        "secteur": "Aylmer",
+        "zone": "Lucerne"
+      },
+      {
+        "zone_id": 21,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 15,
+        "normale_15min": 14.25,
+        "ratio": 1.05,
+        "en_tension": false,
+        "lat": 45.3869,
+        "lon": -75.8656,
+        "secteur": "Aylmer",
+        "zone": "Champlain"
+      },
+      {
+        "zone_id": 22,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 6,
+        "normale_15min": 5.0,
+        "ratio": 1.2,
+        "en_tension": false,
+        "lat": 45.379,
+        "lon": -75.8303,
+        "secteur": "Aylmer",
+        "zone": "Plateau du Parc"
+      },
+      {
+        "zone_id": 23,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 4,
+        "normale_15min": 4.0,
+        "ratio": 1.0,
+        "en_tension": false,
+        "lat": 45.57,
+        "lon": -75.4307,
+        "secteur": "Buckingham-Masson",
+        "zone": "Buckingham"
+      },
+      {
+        "zone_id": 24,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 7,
+        "normale_15min": 5.25,
+        "ratio": 1.33,
+        "en_tension": false,
+        "lat": 45.5819,
+        "lon": -75.4598,
+        "secteur": "Buckingham-Masson",
+        "zone": "Masson-Angers"
+      },
+      {
+        "zone_id": 25,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 2,
+        "normale_15min": 2.5,
+        "ratio": 0.8,
+        "en_tension": false,
+        "lat": 45.55,
+        "lon": -75.4665,
+        "secteur": "Buckingham-Masson",
+        "zone": "L'Ange-Gardien"
+      },
+      {
+        "zone_id": 26,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 98,
+        "normale_15min": 113.75,
+        "ratio": 0.86,
+        "en_tension": false,
+        "lat": 45.42,
+        "lon": -75.6814,
+        "secteur": "Ottawa-Centre",
+        "zone": "Centre-ville"
+      },
+      {
+        "zone_id": 27,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 64,
+        "normale_15min": 63.5,
+        "ratio": 1.01,
+        "en_tension": false,
+        "lat": 45.423,
+        "lon": -75.6907,
+        "secteur": "Ottawa-Centre",
+        "zone": "Marché By"
+      },
+      {
+        "zone_id": 28,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 21,
+        "normale_15min": 25.25,
+        "ratio": 0.83,
+        "en_tension": false,
+        "lat": 45.4333,
+        "lon": -75.695,
+        "secteur": "Ottawa-Centre",
+        "zone": "Colline du Parlement"
+      },
+      {
+        "zone_id": 29,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 40,
+        "normale_15min": 40.75,
+        "ratio": 0.98,
+        "en_tension": false,
+        "lat": 45.4248,
+        "lon": -75.7019,
+        "secteur": "Ottawa-Centre",
+        "zone": "Glebe"
+      },
+      {
+        "zone_id": 30,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 34,
+        "normale_15min": 38.25,
+        "ratio": 0.89,
+        "en_tension": false,
+        "lat": 45.42,
+        "lon": -75.7157,
+        "secteur": "Ottawa-Centre",
+        "zone": "Centretown"
+      },
+      {
+        "zone_id": 31,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 54,
+        "normale_15min": 55.0,
+        "ratio": 0.98,
+        "en_tension": false,
+        "lat": 45.4119,
+        "lon": -75.7066,
+        "secteur": "Ottawa-Centre",
+        "zone": "Université d'Ottawa"
+      },
+      {
+        "zone_id": 32,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 75,
+        "normale_15min": 76.25,
+        "ratio": 0.98,
+        "en_tension": false,
+        "lat": 45.408,
+        "lon": -75.695,
+        "secteur": "Ottawa-Centre",
+        "zone": "Gare d'Ottawa"
+      },
+      {
+        "zone_id": 33,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 23,
+        "normale_15min": 18.5,
+        "ratio": 1.24,
+        "en_tension": false,
+        "lat": 45.4094,
+        "lon": -75.6799,
+        "secteur": "Ottawa-Centre",
+        "zone": "Lansdowne"
+      },
+      {
+        "zone_id": 34,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 18,
+        "normale_15min": 16.5,
+        "ratio": 1.09,
+        "en_tension": false,
+        "lat": 45.44,
+        "lon": -75.5618,
+        "secteur": "Ottawa-Est",
+        "zone": "Vanier"
+      },
+      {
+        "zone_id": 35,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 7,
+        "normale_15min": 10.0,
+        "ratio": 0.7,
+        "en_tension": false,
+        "lat": 45.4562,
+        "lon": -75.5767,
+        "secteur": "Ottawa-Est",
+        "zone": "Overbrook"
+      },
+      {
+        "zone_id": 36,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 9,
+        "normale_15min": 9.25,
+        "ratio": 0.97,
+        "en_tension": false,
+        "lat": 45.4704,
+        "lon": -75.6149,
+        "secteur": "Ottawa-Est",
+        "zone": "Gloucester"
+      },
+      {
+        "zone_id": 37,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 14,
+        "normale_15min": 14.75,
+        "ratio": 0.95,
+        "en_tension": false,
+        "lat": 45.44,
+        "lon": -75.6306,
+        "secteur": "Ottawa-Est",
+        "zone": "Orléans"
+      },
+      {
+        "zone_id": 38,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 14,
+        "normale_15min": 10.25,
+        "ratio": 1.37,
+        "en_tension": false,
+        "lat": 45.4229,
+        "lon": -75.604,
+        "secteur": "Ottawa-Est",
+        "zone": "Blackburn Hamlet"
+      },
+      {
+        "zone_id": 39,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 5,
+        "normale_15min": 5.25,
+        "ratio": 0.95,
+        "en_tension": false,
+        "lat": 45.4028,
+        "lon": -75.5595,
+        "secteur": "Ottawa-Est",
+        "zone": "Montfort"
+      },
+      {
+        "zone_id": 40,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 9,
+        "normale_15min": 8.5,
+        "ratio": 1.06,
+        "en_tension": false,
+        "lat": 45.36,
+        "lon": -75.7642,
+        "secteur": "Ottawa-Ouest",
+        "zone": "Westboro"
+      },
+      {
+        "zone_id": 41,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 11,
+        "normale_15min": 10.5,
+        "ratio": 1.05,
+        "en_tension": false,
+        "lat": 45.3986,
+        "lon": -75.7562,
+        "secteur": "Ottawa-Ouest",
+        "zone": "Nepean"
+      },
+      {
+        "zone_id": 42,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 12,
+        "normale_15min": 11.0,
+        "ratio": 1.09,
+        "en_tension": false,
+        "lat": 45.3745,
+        "lon": -75.8047,
+        "secteur": "Ottawa-Ouest",
+        "zone": "Bayshore"
+      },
+      {
+        "zone_id": 43,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 7,
+        "normale_15min": 11.5,
+        "ratio": 0.61,
+        "en_tension": false,
+        "lat": 45.3811,
+        "lon": -75.8622,
+        "secteur": "Ottawa-Ouest",
+        "zone": "Kanata"
+      },
+      {
+        "zone_id": 44,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 781,
+        "normale_15min": 4.5,
+        "ratio": 173.56,
+        "en_tension": true,
+        "lat": 45.3369,
+        "lon": -75.8683,
+        "secteur": "Ottawa-Ouest",
+        "zone": "Aréna de Kanata"
+      },
+      {
+        "zone_id": 45,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 19,
+        "normale_15min": 16.5,
+        "ratio": 1.15,
+        "en_tension": false,
+        "lat": 45.3178,
+        "lon": -75.8137,
+        "secteur": "Ottawa-Ouest",
+        "zone": "Barrhaven"
+      },
+      {
+        "zone_id": 46,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 17,
+        "normale_15min": 12.25,
+        "ratio": 1.39,
+        "en_tension": false,
+        "lat": 45.3323,
+        "lon": -75.7685,
+        "secteur": "Ottawa-Ouest",
+        "zone": "Carlingwood"
+      },
+      {
+        "zone_id": 47,
+        "type_jour": "samedi",
+        "heure": 22,
+        "nb_departs": 14,
+        "normale_15min": 11.5,
+        "ratio": 1.22,
+        "en_tension": false,
+        "lat": 45.322,
+        "lon": -75.668,
+        "secteur": "Aéroport",
+        "zone": "Aéroport international d'Ottawa"
+      }
+    ]
+  }
+}

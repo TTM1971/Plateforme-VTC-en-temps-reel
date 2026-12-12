@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<!-- Un seul datanode : facteur de réplication 1, permissions désactivées (environnement de cours) -->
+<configuration>
+  <property><name>dfs.replication</name><value>1</value></property>
+  <property><name>dfs.namenode.name.dir</name><value>/data/dfs/name</value></property>
+  <property><name>dfs.datanode.data.dir</name><value>/data/dfs/data</value></property>
+  <property><name>dfs.permissions.enabled</name><value>false</value></property>
+  <property><name>dfs.webhdfs.enabled</name><value>true</value></property>
+</configuration>

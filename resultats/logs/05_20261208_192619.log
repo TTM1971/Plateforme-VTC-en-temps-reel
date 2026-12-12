@@ -1,0 +1,70 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /tmp/.ivy2/cache
+The jars for the packages stored in: /tmp/.ivy2/jars
+org.apache.spark#spark-sql-kafka-0-10_2.13 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-de7bb799-4857-480e-8b03-4a5c7eb15bc8;1.0
+	confs: [default]
+	found org.apache.spark#spark-sql-kafka-0-10_2.13;4.2.1 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.2.1 in central
+	found org.apache.kafka#kafka-clients;3.9.2 in central
+	found at.yawk.lz4#lz4-java;1.11.0 in central
+	found org.xerial.snappy#snappy-java;1.1.10.8 in central
+	found org.slf4j#slf4j-api;2.0.17 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.5.0 in central
+	found org.apache.hadoop#hadoop-client-api;3.5.0 in central
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 in central
+	found org.apache.commons#commons-pool2;2.13.1 in central
+:: resolution report :: resolve 1163ms :: artifacts dl 41ms
+	:: modules in use:
+	at.yawk.lz4#lz4-java;1.11.0 from central in [default]
+	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+	org.apache.commons#commons-pool2;2.13.1 from central in [default]
+	org.apache.hadoop#hadoop-client-api;3.5.0 from central in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.5.0 from central in [default]
+	org.apache.kafka#kafka-clients;3.9.2 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.13;4.2.1 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.2.1 from central in [default]
+	org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 from central in [default]
+	org.slf4j#slf4j-api;2.0.17 from central in [default]
+	org.xerial.snappy#snappy-java;1.1.10.8 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   11  |   0   |   0   |   0   ||   11  |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-de7bb799-4857-480e-8b03-4a5c7eb15bc8
+	confs: [default]
+	0 artifacts copied, 11 already retrieved (0kB/25ms)
+19:26:26 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Mandat M1 : cible « duree » (regression)
+19:26:50 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+Tailles : {'entrainement': 592214, 'validation': 469585, 'test': 481218, 'entrainement_final': 1061799}
+netlib-blas: JNI_OnLoad: dlopen(libblas.so.3) failed: libblas.so.3: cannot open shared object file: No such file or directory
+netlib-lapack: JNI_OnLoad: dlopen(liblapack.so.3) failed: liblapack.so.3: cannot open shared object file: No such file or directory
+{'modele': 'regression_lineaire', 'configuration': 'distance_parcourue', 'disponible_prise_en_charge': False, 'mae': 4.0951, 'rmse': 6.5065, 'r2': 0.8332, 'duree_entrainement_s': 8.3, 'importance': None}
+19:28:53 WARN DAGScheduler: Broadcasting large task binary with size 1123.5 KiB
+19:29:00 WARN DAGScheduler: Broadcasting large task binary with size 1794.5 KiB
+19:29:08 WARN DAGScheduler: Broadcasting large task binary with size 2.8 MiB
+19:29:18 WARN DAGScheduler: Broadcasting large task binary with size 4.4 MiB
+{'modele': 'foret_aleatoire', 'configuration': 'distance_parcourue', 'disponible_prise_en_charge': False, 'mae': 3.7078, 'rmse': 5.9979, 'r2': 0.8583, 'duree_entrainement_s': 65.9, 'importance': {'distance_km': 0.874, 'heure': 0.041, 'jour_semaine': 0.004, 'passagers_c': 0.0, 'zones (one-hot)': 0.081}}
+{'modele': 'gbt', 'configuration': 'distance_parcourue', 'disponible_prise_en_charge': False, 'mae': 3.0073, 'rmse': 4.9289, 'r2': 0.9043, 'duree_entrainement_s': 65.6, 'importance': {'distance_km': 0.667, 'heure': 0.167, 'jour_semaine': 0.057, 'passagers_c': 0.001, 'zones (one-hot)': 0.108}}
+{'modele': 'regression_lineaire', 'configuration': 'sans_distance', 'disponible_prise_en_charge': True, 'mae': 8.7283, 'rmse': 13.1811, 'r2': 0.3155, 'duree_entrainement_s': 4.7, 'importance': None}
+19:31:23 WARN DAGScheduler: Broadcasting large task binary with size 1272.1 KiB
+19:31:27 WARN DAGScheduler: Broadcasting large task binary with size 1714.6 KiB
+19:31:31 WARN DAGScheduler: Broadcasting large task binary with size 2.2 MiB
+{'modele': 'foret_aleatoire', 'configuration': 'sans_distance', 'disponible_prise_en_charge': True, 'mae': 9.3566, 'rmse': 12.9699, 'r2': 0.3373, 'duree_entrainement_s': 36.6, 'importance': {'heure': 0.032, 'jour_semaine': 0.001, 'passagers_c': 0.0, 'zones (one-hot)': 0.967}}
+{'modele': 'gbt', 'configuration': 'sans_distance', 'disponible_prise_en_charge': True, 'mae': 7.0711, 'rmse': 10.433, 'r2': 0.5712, 'duree_entrainement_s': 62.2, 'importance': {'heure': 0.115, 'jour_semaine': 0.016, 'passagers_c': 0.0, 'zones (one-hot)': 0.869}}
+{'modele': 'regression_lineaire', 'configuration': 'distance_estimee', 'disponible_prise_en_charge': True, 'mae': 4.6381, 'rmse': 7.1844, 'r2': 0.7967, 'duree_entrainement_s': 4.2, 'importance': None}
+19:33:20 WARN DAGScheduler: Broadcasting large task binary with size 1084.4 KiB
+19:33:26 WARN DAGScheduler: Broadcasting large task binary with size 1683.8 KiB
+19:33:33 WARN DAGScheduler: Broadcasting large task binary with size 2.5 MiB
+19:33:41 WARN DAGScheduler: Broadcasting large task binary with size 3.8 MiB
+{'modele': 'foret_aleatoire', 'configuration': 'distance_estimee', 'disponible_prise_en_charge': True, 'mae': 4.375, 'rmse': 6.8428, 'r2': 0.8155, 'duree_entrainement_s': 50.1, 'importance': {'distance_estimee_km': 0.824, 'trajet_hors_carte': 0.005, 'heure': 0.037, 'jour_semaine': 0.004, 'passagers_c': 0.0, 'zones (one-hot)': 0.131}}
+{'modele': 'gbt', 'configuration': 'distance_estimee', 'disponible_prise_en_charge': True, 'mae': 3.6864, 'rmse': 5.7791, 'r2': 0.8684, 'duree_entrainement_s': 60.9, 'importance': {'distance_estimee_km': 0.644, 'trajet_hors_carte': 0.011, 'heure': 0.166, 'jour_semaine': 0.057, 'passagers_c': 0.001, 'zones (one-hot)': 0.121}}
+Modèle retenu : {'modele': 'gbt', 'configuration': 'distance_estimee', 'mae_validation': 3.6864}
+Test : [{'modele': 'reference_moyenne', 'configuration': 'aucune', 'mae': 11.3271, 'rmse': 15.8375, 'r2': -0.0}, {'modele': 'reference_mediane_paire_zones', 'configuration': 'zones', 'mae': 4.4914, 'rmse': 7.2567, 'r2': 0.79}, {'modele': 'gbt', 'configuration': 'distance_estimee', 'retenu': True, 'mae': 3.6496, 'rmse': 5.6923, 'r2': 0.8708, 'duree_entrainement_s': 113.5, 'importance': {'distance_estimee_km': 0.646, 'trajet_hors_carte': 0.011, 'heure': 0.173, 'jour_semaine': 0.062, 'passagers_c': 0.001, 'zones (one-hot)': 0.106}}, {'modele': 'gbt', 'configuration': 'distance_parcourue', 'retenu': False, 'mae': 2.9239, 'rmse': 4.654, 'r2': 0.9136}]
+Modèle enregistré : {'modele': 'gbt', 'configuration': 'distance_estimee', 'emplacement': 'hdfs://namenode:9000/projet/modeles/M1'} ; résultats : resultats/modele.json
+CODE_SORTIE=0

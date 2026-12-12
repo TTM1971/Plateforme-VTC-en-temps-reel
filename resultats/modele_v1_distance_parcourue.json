@@ -1,0 +1,203 @@
+{
+  "mandat": "M1",
+  "cible": "duree",
+  "type": "regression",
+  "metrique_principale": "mae",
+  "periode_entrainement": "2026-04-01 au 2026-04-16",
+  "periode_test": "2026-04-17 au 2026-04-23",
+  "modeles": [
+    {
+      "modele": "reference_moyenne",
+      "mae": 11.3271,
+      "rmse": 15.8375,
+      "r2": -0.0
+    },
+    {
+      "modele": "regression_lineaire",
+      "mae": 4.0667,
+      "rmse": 6.4953,
+      "r2": 0.8318
+    },
+    {
+      "modele": "reference_mediane_paire_zones",
+      "mae": 4.4914,
+      "rmse": 7.2566,
+      "r2": 0.79
+    },
+    {
+      "modele": "gbt",
+      "mae": 2.9622,
+      "rmse": 4.8151,
+      "r2": 0.9076,
+      "duree_entrainement_s": 147.7,
+      "importance": {
+        "distance_km": 0.672,
+        "heure": 0.178,
+        "jour_semaine": 0.065,
+        "passagers_c": 0.0,
+        "zones (one-hot)": 0.085
+      }
+    },
+    {
+      "modele": "foret_aleatoire",
+      "mae": 3.7167,
+      "rmse": 6.0278,
+      "r2": 0.8551,
+      "duree_entrainement_s": 100.7,
+      "importance": {
+        "distance_km": 0.861,
+        "heure": 0.039,
+        "jour_semaine": 0.004,
+        "passagers_c": 0.0,
+        "zones (one-hot)": 0.096
+      }
+    }
+  ],
+  "erreur_par_heure": [
+    {
+      "heure": 0.0,
+      "courses": 12768,
+      "mae": 2.22,
+      "biais": -0.05
+    },
+    {
+      "heure": 1.0,
+      "courses": 9512,
+      "mae": 2.23,
+      "biais": -0.05
+    },
+    {
+      "heure": 2.0,
+      "courses": 6826,
+      "mae": 2.26,
+      "biais": -0.05
+    },
+    {
+      "heure": 3.0,
+      "courses": 5140,
+      "mae": 2.21,
+      "biais": 0.07
+    },
+    {
+      "heure": 4.0,
+      "courses": 4971,
+      "mae": 2.2,
+      "biais": -0.05
+    },
+    {
+      "heure": 5.0,
+      "courses": 9683,
+      "mae": 2.25,
+      "biais": -0.07
+    },
+    {
+      "heure": 6.0,
+      "courses": 18457,
+      "mae": 2.84,
+      "biais": 0.33
+    },
+    {
+      "heure": 7.0,
+      "courses": 28045,
+      "mae": 3.72,
+      "biais": -0.3
+    },
+    {
+      "heure": 8.0,
+      "courses": 26929,
+      "mae": 3.72,
+      "biais": -0.17
+    },
+    {
+      "heure": 9.0,
+      "courses": 20950,
+      "mae": 2.8,
+      "biais": 0.11
+    },
+    {
+      "heure": 10.0,
+      "courses": 20550,
+      "mae": 2.8,
+      "biais": 0.08
+    },
+    {
+      "heure": 11.0,
+      "courses": 22700,
+      "mae": 2.76,
+      "biais": 0.13
+    },
+    {
+      "heure": 12.0,
+      "courses": 25105,
+      "mae": 2.72,
+      "biais": 0.14
+    },
+    {
+      "heure": 13.0,
+      "courses": 23617,
+      "mae": 2.75,
+      "biais": 0.14
+    },
+    {
+      "heure": 14.0,
+      "courses": 24209,
+      "mae": 2.79,
+      "biais": 0.09
+    },
+    {
+      "heure": 15.0,
+      "courses": 26454,
+      "mae": 2.77,
+      "biais": 0.12
+    },
+    {
+      "heure": 16.0,
+      "courses": 30801,
+      "mae": 3.59,
+      "biais": -0.16
+    },
+    {
+      "heure": 17.0,
+      "courses": 32708,
+      "mae": 3.58,
+      "biais": -0.21
+    },
+    {
+      "heure": 18.0,
+      "courses": 28479,
+      "mae": 3.56,
+      "biais": -0.14
+    },
+    {
+      "heure": 19.0,
+      "courses": 24247,
+      "mae": 2.78,
+      "biais": -0.02
+    },
+    {
+      "heure": 20.0,
+      "courses": 21986,
+      "mae": 2.79,
+      "biais": -0.08
+    },
+    {
+      "heure": 21.0,
+      "courses": 21048,
+      "mae": 2.76,
+      "biais": -0.09
+    },
+    {
+      "heure": 22.0,
+      "courses": 19856,
+      "mae": 2.75,
+      "biais": -0.02
+    },
+    {
+      "heure": 23.0,
+      "courses": 16177,
+      "mae": 2.27,
+      "biais": 0.33
+    }
+  ],
+  "modele_enregistre": "gbt"
+}

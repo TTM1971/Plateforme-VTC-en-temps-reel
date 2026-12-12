@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<!-- INF6303 - Projet de session : configuration Hadoop (HDFS) -->
+<configuration>
+  <property><name>fs.defaultFS</name><value>hdfs://namenode:9000</value></property>
+  <property><name>hadoop.http.staticuser.user</name><value>root</value></property>
+</configuration>

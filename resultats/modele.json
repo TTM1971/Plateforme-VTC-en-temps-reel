@@ -1,0 +1,643 @@
+{
+  "mandat": "M1",
+  "cible": "duree",
+  "type": "regression",
+  "metrique_principale": "mae",
+  "date_execution": "2026-12-08T19:27:56",
+  "protocole": {
+    "periodes_fin_de_course": {
+      "entrainement": [
+        "2026-04-01",
+        "2026-04-10"
+      ],
+      "validation": [
+        "2026-04-10",
+        "2026-04-17"
+      ],
+      "test": [
+        "2026-04-17",
+        "2026-04-24"
+      ],
+      "semaine_demo": [
+        "2026-04-24",
+        "2026-05-01"
+      ]
+    },
+    "tailles": {
+      "entrainement": 592214,
+      "validation": 469585,
+      "test": 481218,
+      "entrainement_final": 1061799
+    },
+    "selection": "MAE de validation, parmi les configurations disponibles à la prise en charge",
+    "evaluation_finale": "modèle retenu réentraîné du 1er au 16 avril, évalué une fois sur le test",
+    "graine": 6303,
+    "echantillon": 1.0
+  },
+  "configurations": {
+    "distance_parcourue": {
+      "variables": [
+        "distance_km",
+        "heure",
+        "jour_semaine",
+        "passagers_c",
+        "zone_depart",
+        "zone_arrivee"
+      ],
+      "disponible_prise_en_charge": false
+    },
+    "sans_distance": {
+      "variables": [
+        "heure",
+        "jour_semaine",
+        "passagers_c",
+        "zone_depart",
+        "zone_arrivee"
+      ],
+      "disponible_prise_en_charge": true
+    },
+    "distance_estimee": {
+      "variables": [
+        "distance_estimee_km",
+        "trajet_hors_carte",
+        "heure",
+        "jour_semaine",
+        "passagers_c",
+        "zone_depart",
+        "zone_arrivee"
+      ],
+      "disponible_prise_en_charge": true
+    }
+  },
+  "hyperparametres": {
+    "regression_lineaire": {
+      "regParam": 0.1
+    },
+    "foret_aleatoire": {
+      "numTrees": 40,
+      "maxDepth": 10,
+      "subsamplingRate": 0.5
+    },
+    "gbt": {
+      "maxIter": 40,
+      "maxDepth": 6,
+      "stepSize": 0.1,
+      "subsamplingRate": 0.8
+    }
+  },
+  "validation": [
+    {
+      "modele": "reference_moyenne",
+      "configuration": "aucune",
+      "mae": 11.4133,
+      "rmse": 15.9322,
+      "r2": -0.0
+    },
+    {
+      "modele": "reference_mediane_paire_zones",
+      "configuration": "zones",
+      "mae": 4.5033,
+      "rmse": 7.2784,
+      "r2": 0.7913
+    },
+    {
+      "modele": "regression_lineaire",
+      "configuration": "distance_parcourue",
+      "disponible_prise_en_charge": false,
+      "mae": 4.0951,
+      "rmse": 6.5065,
+      "r2": 0.8332,
+      "duree_entrainement_s": 8.3,
+      "importance": null
+    },
+    {
+      "modele": "foret_aleatoire",
+      "configuration": "distance_parcourue",
+      "disponible_prise_en_charge": false,
+      "mae": 3.7078,
+      "rmse": 5.9979,
+      "r2": 0.8583,
+      "duree_entrainement_s": 65.9,
+      "importance": {
+        "distance_km": 0.874,
+        "heure": 0.041,
+        "jour_semaine": 0.004,
+        "passagers_c": 0.0,
+        "zones (one-hot)": 0.081
+      }
+    },
+    {
+      "modele": "gbt",
+      "configuration": "distance_parcourue",
+      "disponible_prise_en_charge": false,
+      "mae": 3.0073,
+      "rmse": 4.9289,
+      "r2": 0.9043,
+      "duree_entrainement_s": 65.6,
+      "importance": {
+        "distance_km": 0.667,
+        "heure": 0.167,
+        "jour_semaine": 0.057,
+        "passagers_c": 0.001,
+        "zones (one-hot)": 0.108
+      }
+    },
+    {
+      "modele": "regression_lineaire",
+      "configuration": "sans_distance",
+      "disponible_prise_en_charge": true,
+      "mae": 8.7283,
+      "rmse": 13.1811,
+      "r2": 0.3155,
+      "duree_entrainement_s": 4.7,
+      "importance": null
+    },
+    {
+      "modele": "foret_aleatoire",
+      "configuration": "sans_distance",
+      "disponible_prise_en_charge": true,
+      "mae": 9.3566,
+      "rmse": 12.9699,
+      "r2": 0.3373,
+      "duree_entrainement_s": 36.6,
+      "importance": {
+        "heure": 0.032,
+        "jour_semaine": 0.001,
+        "passagers_c": 0.0,
+        "zones (one-hot)": 0.967
+      }
+    },
+    {
+      "modele": "gbt",
+      "configuration": "sans_distance",
+      "disponible_prise_en_charge": true,
+      "mae": 7.0711,
+      "rmse": 10.433,
+      "r2": 0.5712,
+      "duree_entrainement_s": 62.2,
+      "importance": {
+        "heure": 0.115,
+        "jour_semaine": 0.016,
+        "passagers_c": 0.0,
+        "zones (one-hot)": 0.869
+      }
+    },
+    {
+      "modele": "regression_lineaire",
+      "configuration": "distance_estimee",
+      "disponible_prise_en_charge": true,
+      "mae": 4.6381,
+      "rmse": 7.1844,
+      "r2": 0.7967,
+      "duree_entrainement_s": 4.2,
+      "importance": null
+    },
+    {
+      "modele": "foret_aleatoire",
+      "configuration": "distance_estimee",
+      "disponible_prise_en_charge": true,
+      "mae": 4.375,
+      "rmse": 6.8428,
+      "r2": 0.8155,
+      "duree_entrainement_s": 50.1,
+      "importance": {
+        "distance_estimee_km": 0.824,
+        "trajet_hors_carte": 0.005,
+        "heure": 0.037,
+        "jour_semaine": 0.004,
+        "passagers_c": 0.0,
+        "zones (one-hot)": 0.131
+      }
+    },
+    {
+      "modele": "gbt",
+      "configuration": "distance_estimee",
+      "disponible_prise_en_charge": true,
+      "mae": 3.6864,
+      "rmse": 5.7791,
+      "r2": 0.8684,
+      "duree_entrainement_s": 60.9,
+      "importance": {
+        "distance_estimee_km": 0.644,
+        "trajet_hors_carte": 0.011,
+        "heure": 0.166,
+        "jour_semaine": 0.057,
+        "passagers_c": 0.001,
+        "zones (one-hot)": 0.121
+      }
+    }
+  ],
+  "choix": {
+    "modele": "gbt",
+    "configuration": "distance_estimee",
+    "mae_validation": 3.6864
+  },
+  "test": [
+    {
+      "modele": "reference_moyenne",
+      "configuration": "aucune",
+      "mae": 11.3271,
+      "rmse": 15.8375,
+      "r2": -0.0
+    },
+    {
+      "modele": "reference_mediane_paire_zones",
+      "configuration": "zones",
+      "mae": 4.4914,
+      "rmse": 7.2567,
+      "r2": 0.79
+    },
+    {
+      "modele": "gbt",
+      "configuration": "distance_estimee",
+      "retenu": true,
+      "mae": 3.6496,
+      "rmse": 5.6923,
+      "r2": 0.8708,
+      "duree_entrainement_s": 113.5,
+      "importance": {
+        "distance_estimee_km": 0.646,
+        "trajet_hors_carte": 0.011,
+        "heure": 0.173,
+        "jour_semaine": 0.062,
+        "passagers_c": 0.001,
+        "zones (one-hot)": 0.106
+      }
+    },
+    {
+      "modele": "gbt",
+      "configuration": "distance_parcourue",
+      "retenu": false,
+      "mae": 2.9239,
+      "rmse": 4.654,
+      "r2": 0.9136
+    }
+  ],
+  "modele_enregistre": {
+    "modele": "gbt",
+    "configuration": "distance_estimee",
+    "emplacement": "hdfs://namenode:9000/projet/modeles/M1"
+  },
+  "erreur_par_heure": [
+    {
+      "heure": 0.0,
+      "courses": 12768,
+      "mae": 2.66,
+      "biais": -0.02,
+      "duree_moy": 13.18
+    },
+    {
+      "heure": 1.0,
+      "courses": 9512,
+      "mae": 2.66,
+      "biais": -0.1,
+      "duree_moy": 13.27
+    },
+    {
+      "heure": 2.0,
+      "courses": 6826,
+      "mae": 2.69,
+      "biais": -0.07,
+      "duree_moy": 13.26
+    },
+    {
+      "heure": 3.0,
+      "courses": 5140,
+      "mae": 2.64,
+      "biais": 0.11,
+      "duree_moy": 12.95
+    },
+    {
+      "heure": 4.0,
+      "courses": 4971,
+      "mae": 2.64,
+      "biais": 0.03,
+      "duree_moy": 13.16
+    },
+    {
+      "heure": 5.0,
+      "courses": 9683,
+      "mae": 2.7,
+      "biais": -0.07,
+      "duree_moy": 13.41
+    },
+    {
+      "heure": 6.0,
+      "courses": 18457,
+      "mae": 3.53,
+      "biais": 0.39,
+      "duree_moy": 17.0
+    },
+    {
+      "heure": 7.0,
+      "courses": 28045,
+      "mae": 4.65,
+      "biais": -0.41,
+      "duree_moy": 23.52
+    },
+    {
+      "heure": 8.0,
+      "courses": 26929,
+      "mae": 4.62,
+      "biais": -0.24,
+      "duree_moy": 23.12
+    },
+    {
+      "heure": 9.0,
+      "courses": 20950,
+      "mae": 3.41,
+      "biais": 0.12,
+      "duree_moy": 17.13
+    },
+    {
+      "heure": 10.0,
+      "courses": 20550,
+      "mae": 3.42,
+      "biais": 0.09,
+      "duree_moy": 17.14
+    },
+    {
+      "heure": 11.0,
+      "courses": 22700,
+      "mae": 3.38,
+      "biais": 0.16,
+      "duree_moy": 17.09
+    },
+    {
+      "heure": 12.0,
+      "courses": 25105,
+      "mae": 3.35,
+      "biais": 0.15,
+      "duree_moy": 17.16
+    },
+    {
+      "heure": 13.0,
+      "courses": 23617,
+      "mae": 3.37,
+      "biais": 0.15,
+      "duree_moy": 17.05
+    },
+    {
+      "heure": 14.0,
+      "courses": 24209,
+      "mae": 3.41,
+      "biais": 0.09,
+      "duree_moy": 17.23
+    },
+    {
+      "heure": 15.0,
+      "courses": 26454,
+      "mae": 3.38,
+      "biais": 0.15,
+      "duree_moy": 17.19
+    },
+    {
+      "heure": 16.0,
+      "courses": 30801,
+      "mae": 4.5,
+      "biais": -0.2,
+      "duree_moy": 22.76
+    },
+    {
+      "heure": 17.0,
+      "courses": 32708,
+      "mae": 4.51,
+      "biais": -0.25,
+      "duree_moy": 22.68
+    },
+    {
+      "heure": 18.0,
+      "courses": 28479,
+      "mae": 4.45,
+      "biais": -0.18,
+      "duree_moy": 22.45
+    },
+    {
+      "heure": 19.0,
+      "courses": 24247,
+      "mae": 3.4,
+      "biais": -0.01,
+      "duree_moy": 17.11
+    },
+    {
+      "heure": 20.0,
+      "courses": 21986,
+      "mae": 3.39,
+      "biais": -0.03,
+      "duree_moy": 17.24
+    },
+    {
+      "heure": 21.0,
+      "courses": 21048,
+      "mae": 3.36,
+      "biais": -0.06,
+      "duree_moy": 17.02
+    },
+    {
+      "heure": 22.0,
+      "courses": 19856,
+      "mae": 3.34,
+      "biais": 0.02,
+      "duree_moy": 17.07
+    },
+    {
+      "heure": 23.0,
+      "courses": 16177,
+      "mae": 2.75,
+      "biais": 0.4,
+      "duree_moy": 13.07
+    }
+  ],
+  "erreur_par_type_jour": [
+    {
+      "type_jour": "dimanche",
+      "courses": 60673,
+      "mae": 3.26,
+      "biais": 0.16,
+      "duree_moy": 16.31
+    },
+    {
+      "type_jour": "samedi",
+      "courses": 61081,
+      "mae": 3.28,
+      "biais": 0.17,
+      "duree_moy": 16.35
+    },
+    {
+      "type_jour": "semaine",
+      "courses": 359464,
+      "mae": 3.78,
+      "biais": -0.07,
+      "duree_moy": 19.04
+    }
+  ],
+  "erreur_par_periode": [
+    {
+      "periode": "hors pointe",
+      "courses": 359851,
+      "mae": 3.28,
+      "biais": 0.15,
+      "duree_moy": 16.41
+    },
+    {
+      "periode": "pointe (semaine 7-9 h, 16-19 h)",
+      "courses": 121367,
+      "mae": 4.75,
+      "biais": -0.49,
+      "duree_moy": 24.11
+    }
+  ],
+  "erreur_par_classe_trajet": [
+    {
+      "classe_trajet": "3 à 8 km",
+      "courses": 108833,
+      "mae": 3.7,
+      "biais": 0.06,
+      "duree_moy": 21.74
+    },
+    {
+      "classe_trajet": "8 km et plus",
+      "courses": 81795,
+      "mae": 7.28,
+      "biais": -0.13,
+      "duree_moy": 43.86
+    },
+    {
+      "classe_trajet": "moins de 3 km",
+      "courses": 235948,
+      "mae": 2.43,
+      "biais": 0.01,
+      "duree_moy": 10.64
+    },
+    {
+      "classe_trajet": "même zone",
+      "courses": 46102,
+      "mae": 2.06,
+      "biais": -0.02,
+      "duree_moy": 4.61
+    },
+    {
+      "classe_trajet": "zone 48 ou 49",
+      "courses": 8540,
+      "mae": 10.6,
+      "biais": -0.28,
+      "duree_moy": 18.36
+    }
+  ],
+  "erreur_par_secteur": [
+    {
+      "secteur": "Aylmer",
+      "courses": 17907,
+      "mae": 5.52,
+      "biais": 0.67,
+      "duree_moy": 32.01
+    },
+    {
+      "secteur": "Aéroport",
+      "courses": 5593,
+      "mae": 5.93,
+      "biais": 0.56,
+      "duree_moy": 36.85
+    },
+    {
+      "secteur": "Buckingham-Masson",
+      "courses": 5644,
+      "mae": 12.4,
+      "biais": -0.97,
+      "duree_moy": 62.34
+    },
+    {
+      "secteur": "Gatineau",
+      "courses": 87574,
+      "mae": 3.58,
+      "biais": 0.46,
+      "duree_moy": 19.63
+    },
+    {
+      "secteur": "Hors région",
+      "courses": 2803,
+      "mae": 10.75,
+      "biais": -0.49,
+      "duree_moy": 18.34
+    },
+    {
+      "secteur": "Hull",
+      "courses": 85041,
+      "mae": 3.05,
+      "biais": -0.4,
+      "duree_moy": 15.22
+    },
+    {
+      "secteur": "Inconnu",
+      "courses": 2881,
+      "mae": 10.71,
+      "biais": -0.34,
+      "duree_moy": 18.16
+    },
+    {
+      "secteur": "Ottawa-Centre",
+      "courses": 205362,
+      "mae": 2.8,
+      "biais": -0.25,
+      "duree_moy": 12.65
+    },
+    {
+      "secteur": "Ottawa-Est",
+      "courses": 31803,
+      "mae": 4.5,
+      "biais": 0.58,
+      "duree_moy": 26.16
+    },
+    {
+      "secteur": "Ottawa-Ouest",
+      "courses": 36610,
+      "mae": 5.52,
+      "biais": 0.37,
+      "duree_moy": 31.51
+    }
+  ],
+  "semaine_demo_par_jour": [
+    {
+      "jour": "2026-04-24",
+      "courses": 74136,
+      "mae": 3.78,
+      "biais": -0.09
+    },
+    {
+      "jour": "2026-04-25",
+      "courses": 71916,
+      "mae": 3.48,
+      "biais": 0.18
+    },
+    {
+      "jour": "2026-04-26",
+      "courses": 65624,
+      "mae": 3.3,
+      "biais": 0.14
+    },
+    {
+      "jour": "2026-04-27",
+      "courses": 70705,
+      "mae": 3.8,
+      "biais": -0.11
+    },
+    {
+      "jour": "2026-04-28",
+      "courses": 64563,
+      "mae": 3.79,
+      "biais": -0.09
+    },
+    {
+      "jour": "2026-04-29",
+      "courses": 65100,
+      "mae": 3.77,
+      "biais": -0.03
+    },
+    {
+      "jour": "2026-04-30",
+      "courses": 67545,
+      "mae": 3.78,
+      "biais": -0.08
+    }
+  ]
+}

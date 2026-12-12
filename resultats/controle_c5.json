@@ -1,0 +1,85 @@
+{
+  "date_du_controle": "2026-12-01T10:34:18",
+  "kafka": {
+    "messages": 2403567,
+    "messages_par_partition": {
+      "0": 244797,
+      "1": 807773,
+      "2": 280660,
+      "3": 438462,
+      "4": 352480,
+      "5": 279395
+    }
+  },
+  "hdfs": {
+    "zone_brute": 2403567,
+    "zone_nettoyee": 2360331,
+    "zone_nettoyee_course_id_distincts": 2022606,
+    "taux_rejet_nettoyage_pct": 1.8
+  },
+  "mongodb": {
+    "latence_c5": 124,
+    "indicateur_mandat_c1": 4554,
+    "indicateur_mandat": 31923,
+    "indicateurs_15min_c2": 96,
+    "latence_c3": 130,
+    "progression_c5": 46,
+    "latence_c1": 125,
+    "progression_c3": 48,
+    "progression_c2": 30,
+    "indicateurs_15min_c5": 83,
+    "latence_c2": 74,
+    "progression": 6471,
+    "indicateurs_15min_c4": 96,
+    "erreur_modele": 672,
+    "indicateur_mandat_c2": 4554,
+    "progression_c1": 46,
+    "progression_c4": 46,
+    "indicateurs_15min_c3": 96,
+    "indicateur_mandat_c5": 3824,
+    "indicateur_mandat_c3": 4554,
+    "latence": 1970,
+    "indicateurs_15min": 672,
+    "latence_c4": 122,
+    "indicateurs_15min_c1": 96,
+    "indicateur_mandat_c4": 4554
+  },
+  "coherence_depuis_2026-04-30": {
+    "somme_nb_courses_mongodb": 56377,
+    "courses_zone_nettoyee": 67545,
+    "ecart": 11168
+  },
+  "coherence_mandat_depuis_2026-04-30": {
+    "somme_nb_departs_mongodb": 55593,
+    "courses_zone_nettoyee": 67545,
+    "ecart": 11952,
+    "documents": 3824,
+    "fenetres_en_tension": 18,
+    "micro_lots_distincts": 66
+  },
+  "latence_ms": {
+    "micro_lots": 124,
+    "mediane_des_medianes": 3283.0,
+    "mediane_des_p95": 5528.0
+  },
+  "rejetees_par_watermark": [
+    {
+      "collection": "progression_c5",
+      "requete": "indicateur_mandat",
+      "watermark": "20 minutes",
+      "rejetees_approx": 0,
+      "lignes_en_etat_max": 147,
+      "lignes_par_seconde_max": 477.1,
+      "lignes_par_seconde_moy": 204.8
+    },
+    {
+      "collection": "progression_c5",
+      "requete": "indicateurs",
+      "watermark": "20 minutes",
+      "rejetees_approx": 0,
+      "lignes_en_etat_max": 3,
+      "lignes_par_seconde_max": 750.0,
+      "lignes_par_seconde_moy": 262.1
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+# =====================================================================
+# INF6303 - Projet de session (Automne 2026)
+# Une plateforme de VTC en temps réel (Gatineau–Ottawa)
+#
+#   kafka      : courtier Kafka 4.3.0 (1 broker, mode KRaft)
+#   namenode   : HDFS, gestionnaire des métadonnées
+#   datanode   : HDFS, stockage des blocs
+#   mongo      : MongoDB 8.0, vue de service du tableau de bord
+#   spark      : Spark 4.2.1 (Structured Streaming, Spark SQL, MLlib)
+#   outils     : Python (vérification des données, producteur Kafka)
+#   tableau    : tableau de bord Streamlit (http://localhost:8501)
+#
+# Démarrage : docker compose up -d --build
+# Arrêt     : docker compose stop        (les données sont conservées)
+# Remise à zéro complète : docker compose down -v
+# =====================================================================
+name: inf6303-projet
+
+services:
+  kafka:
+    image: apache/kafka:4.3.0
+    hostname: kafka
+    environment:
+      KAFKA_NODE_ID: "1"
+      KAFKA_PROCESS_ROLES: "broker,controller"
+      KAFKA_LISTENERS: "PLAINTEXT://:9092,CONTROLLER://:9093"
+      KAFKA_ADVERTISED_LISTENERS: "PLAINTEXT://kafka:9092"
+      KAFKA_CONTROLLER_LISTENER_NAMES: "CONTROLLER"
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT"
+      KAFKA_CONTROLLER_QUORUM_VOTERS: "1@kafka:9093"
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: "0"
+      KAFKA_NUM_PARTITIONS: "6"
+      # Conserver les messages 14 jours : l'historique peut être relu (Kappa)
+      KAFKA_LOG_RETENTION_HOURS: "336"
+      KAFKA_HEAP_OPTS: "-Xms512m -Xmx1g"
+      CLUSTER_ID: "5L6g3nShT-eMCtK--X86sw"
+    networks: [projet]
+
+  namenode:
+    image: apache/hadoop:3.4.3
+    hostname: namenode
+    user: "0:0"
+    command: ["bash", "-lc", "if [ ! -d /data/dfs/name/current ]; then hdfs namenode -format -force -nonInteractive; fi; exec hdfs namenode"]
+    ports:
+      - "9870:9870"     # interface web de HDFS
+    volumes:
+      - namenode-data:/data/dfs/name
+      - ./hadoop-config:/opt/hadoop/etc/hadoop:ro
+    networks: [projet]
+
+  datanode:
+    image: apache/hadoop:3.4.3
+    hostname: datanode
+    user: "0:0"
+    command: ["hdfs", "datanode"]
+    depends_on: [namenode]
+    volumes:
+      - datanode-data:/data/dfs/data
+      - ./hadoop-config:/opt/hadoop/etc/hadoop:ro
+    networks: [projet]
+
+  mongo:
+    image: mongo:8.0.30-noble
+    hostname: mongo
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: inf6303
+      MONGO_INITDB_ROOT_PASSWORD: inf6303
+    command: ["mongod", "--wiredTigerCacheSizeGB", "0.5"]
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks: [projet]
+
+  spark:
+    build:
+      context: .
+      dockerfile: docker/spark.Dockerfile
+    image: inf6303-projet-spark:4.2.1
+    hostname: spark
+    user: root
+    command: ["sleep", "infinity"]
+    working_dir: /projet/src
+    environment:
+      TZ: America/Toronto       # heures locales, comme les données
+    ports:
+      - "4040:4040"     # interface web du 1er programme Spark lancé
+      - "4041:4041"     # 2e programme
+      - "4042:4042"     # 3e programme
+    volumes:
+      - ./src:/projet/src
+      - ./data:/projet/data:ro
+      - ./resultats:/projet/resultats
+      - ./conf/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro
+      - ./conf/log4j2.properties:/opt/spark/conf/log4j2.properties:ro
+      - ivy-cache:/tmp/.ivy2
+    depends_on: [kafka, namenode, datanode, mongo]
+    networks: [projet]
+
+  outils:
+    build:
+      context: .
+      dockerfile: docker/outils.Dockerfile
+    image: inf6303-projet-outils:1.0
+    hostname: outils
+    command: ["sleep", "infinity"]
+    working_dir: /projet/src
+    volumes:
+      - ./src:/projet/src
+      - ./data:/projet/data:ro
+      - ./resultats:/projet/resultats
+    depends_on: [kafka]
+    networks: [projet]
+
+  tableau:
+    build:
+      context: .
+      dockerfile: docker/tableau.Dockerfile
+    image: inf6303-projet-tableau:1.0
+    hostname: tableau
+    command: ["streamlit", "run", "app.py", "--server.port", "8501", "--server.address", "0.0.0.0", "--server.headless", "true"]
+    ports:
+      - "8501:8501"     # tableau de bord
+    volumes:
+      - ./tableau:/projet/tableau
+    depends_on: [mongo]
+    networks: [projet]
+
+networks:
+  projet:
+
+volumes:
+  namenode-data:
+  datanode-data:
+  mongo-data:
+  ivy-cache:

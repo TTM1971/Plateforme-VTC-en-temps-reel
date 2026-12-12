@@ -1,0 +1,2 @@
+Les programmes écrivent ici leurs résultats (JSON, plan d'exécution).
+Ces fichiers font partie de la remise.

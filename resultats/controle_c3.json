@@ -1,0 +1,77 @@
+{
+  "date_du_controle": "2026-12-01T10:01:31",
+  "kafka": {
+    "messages": 2265883,
+    "messages_par_partition": {
+      "0": 230767,
+      "1": 761075,
+      "2": 264508,
+      "3": 413282,
+      "4": 332466,
+      "5": 263785
+    }
+  },
+  "hdfs": {
+    "zone_brute": 2265883,
+    "zone_nettoyee": 2225241,
+    "zone_nettoyee_course_id_distincts": 2022606,
+    "taux_rejet_nettoyage_pct": 1.79
+  },
+  "mongodb": {
+    "indicateur_mandat_c1": 4554,
+    "indicateur_mandat": 31923,
+    "indicateurs_15min_c2": 96,
+    "latence_c3": 130,
+    "latence_c1": 125,
+    "progression_c3": 48,
+    "progression_c2": 30,
+    "latence_c2": 74,
+    "progression": 6471,
+    "erreur_modele": 672,
+    "indicateur_mandat_c2": 4554,
+    "progression_c1": 46,
+    "indicateurs_15min_c3": 96,
+    "indicateur_mandat_c3": 4554,
+    "latence": 1970,
+    "indicateurs_15min": 672,
+    "indicateurs_15min_c1": 96
+  },
+  "coherence_depuis_2026-04-30": {
+    "somme_nb_courses_mongodb": 67545,
+    "courses_zone_nettoyee": 67545,
+    "ecart": 0
+  },
+  "coherence_mandat_depuis_2026-04-30": {
+    "somme_nb_departs_mongodb": 67545,
+    "courses_zone_nettoyee": 67545,
+    "ecart": 0,
+    "documents": 4554,
+    "fenetres_en_tension": 21,
+    "micro_lots_distincts": 130
+  },
+  "latence_ms": {
+    "micro_lots": 130,
+    "mediane_des_medianes": 3227.0,
+    "mediane_des_p95": 5477.0
+  },
+  "rejetees_par_watermark": [
+    {
+      "collection": "progression_c3",
+      "requete": "indicateur_mandat",
+      "watermark": "20 minutes",
+      "rejetees_approx": 0,
+      "lignes_en_etat_max": 147,
+      "lignes_par_seconde_max": 619.0,
+      "lignes_par_seconde_moy": 261.0
+    },
+    {
+      "collection": "progression_c3",
+      "requete": "indicateurs",
+      "watermark": "20 minutes",
+      "rejetees_approx": 0,
+      "lignes_en_etat_max": 3,
+      "lignes_par_seconde_max": 729.8,
+      "lignes_par_seconde_moy": 338.4
+    }
+  ]
+}
